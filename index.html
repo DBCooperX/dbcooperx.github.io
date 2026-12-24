@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthforge: a fantasy roleplaying game with an AI Dungeon Master</title>
+<meta name="description" content="A fantasy roleplaying game for you and up to three friends, with an AI Dungeon Master.">
+<meta name="theme-color" content="#120e0b">
+<link rel="canonical" href="https://dbcooperx.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dbcooperx.github.io/">
+<meta property="og:title" content="Hearthforge">
+<meta property="og:description" content="Pull up a chair. The night is young and the dice are warm. A fantasy roleplaying game with an AI Dungeon Master.">
+<meta property="og:image" content="https://dbcooperx.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#scene" data-t="skip">Skip to the playable part</a>
+<header class="bar">
+  <a class="brand" href="#top"><img src="img/mark.webp" width="34" height="34" alt="">Hearthforge</a>
+  <nav aria-label="Sections">
+    <a href="#scene" data-t="n1">Play</a>
+    <a href="#features" data-t="n2">The game</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Sprache">
+    <button id="lang-en" type="button" lang="en" aria-pressed="true">English</button>
+    <button id="lang-de" type="button" lang="de" aria-pressed="false">Deutsch</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <picture>
+    <source media="(max-width:700px)" srcset="img/tavern-phone.webp">
+    <img class="tavern" src="img/tavern.webp" alt="" fetchpriority="high">
+  </picture>
+  <div class="herotext">
+    <img class="logo" src="img/logo.webp" width="620" height="452" alt="Hearthforge">
+    <h1 data-t="h1">Pull up a chair. The night is young and the dice are warm.</h1>
+    <p data-t="lead">Hearthforge is a fantasy roleplaying game for one to four players and a Dungeon Master who never tires. Say what you do, in your own words. The world answers, the dice decide, and by morning you have a story worth retelling.</p>
+    <p class="go"><a class="btn" href="#scene" data-t="cta2">Play a tale</a></p>
+    <p class="small" data-t="heronote">With an AI as Dungeon Master, in English and German. Version 0.99.</p>
+  </div>
+</section>
+
+<section class="paper" id="scene">
+  <div class="wrap scene">
+    <figure>
+      <img src="img/sketch-letter.webp" width="1000" height="671" alt="Charcoal sketch: an elf reads a sealed letter by candlelight while a stranger at the rainy window raises his hand" data-alt="a1">
+    </figure>
+    <div>
+      <h2 data-t="y1">There is a seat free at the Copper Kettle</h2>
+      <p data-t="y2">Rain on the roof, and it freezes where it lands. At the next table an elf keeps turning a black letter over and over. Outside the window a man has raised one hand, and he does not lower it.</p>
+      <p data-t="y3">Come in and find out why. “The Seal of the Rose” is a complete tale in the real game: a road through the snow, wolves, a night at the campfire and an ending that depends on you. It opens in your browser, with nothing to install and nobody asking for your name.</p>
+      <p class="ask" data-t="y4">Who are you tonight?</p>
+    </div>
+  </div>
+  <div class="wrap heroes">
+    <a href="play/?hero=brann"><img src="img/hero-brann.webp" width="420" height="420" alt=""><b>Brann</b><span data-t="hb">The dwarf with the dented shield</span></a>
+    <a href="play/?hero=maeve"><img src="img/hero-maeve.webp" width="420" height="420" alt=""><b>Maeve</b><span data-t="hm">The keeper of the hearth-fire</span></a>
+    <a href="play/?hero=zarek"><img src="img/hero-zarek.webp" width="420" height="420" alt=""><b>Zarek</b><span data-t="hz">The mage no academy would have</span></a>
+    <a href="play/?hero=aldric"><img src="img/hero-aldric.webp" width="420" height="420" alt=""><b>Aldric</b><span data-t="ha">The knight with silver scales</span></a>
+  </div>
+  <p class="wrap small" data-t="y5">This one tale was written in advance, so that it can be played here for free. At your own table an AI leads the game. You say whatever comes to mind, and no two evenings are alike.</p>
+</section>
+
+<section class="iron" id="features">
+  <div class="wrap two">
+    <div>
+      <h2 data-t="f1">A tale that knows where it is going</h2>
+      <p data-t="f2">Every campaign begins with a secret: a villain, a handful of turning points and an ending nobody at the table has seen yet. Wander wherever you like. The story has a way of catching up with you.</p>
+      <ul class="facts">
+        <li data-t="f3"><b>Somewhere, the villain is busy.</b> While you sleep off your wounds, the plan moves another step. Hear of it in time and you can still spoil it.</li>
+        <li data-t="f4"><b>Old choices come knocking.</b> The bandit you spared, the promise you broke: days later, someone stands at the door.</li>
+        <li data-t="f5"><b>Companions have minds of their own.</b> They carry old debts and strong opinions. Push them too far and they walk away.</li>
+        <li data-t="f6"><b>In the end, a book.</b> Each finished chapter is written out in full and illustrated, yours to keep or to print.</li>
+      </ul>
+      <p class="small" data-t="f7">If you would rather drift, choose the open world. If you own an adventure as a PDF, bring it along.</p>
+    </div>
+    <figure><img loading="lazy" data-shot="book" width="1300" height="923" alt="The story book, open at chapter one: a tavern sketch on the left, the text and your decisions on the right" data-alt="a2"></figure>
+  </div>
+</section>
+
+<section class="battle">
+  <picture>
+    <source media="(max-width:700px)" data-shotset="dragon-close">
+    <img loading="lazy" data-shot="dragon" width="1600" height="1000" alt="A battle in the ruins: four heroes face a white dragon, with the turn order above and the actions below" data-alt="a3">
+  </picture>
+  <div class="wrap three">
+    <h2 data-t="b1">Then someone draws a sword</h2>
+    <p data-t="b2"><b>The ground beneath you.</b> Forest, cave, tavern or ruin: every fight gets its own painted board, with walls that rise and torches that throw long shadows.</p>
+    <p data-t="b3"><b>Rules you may know by heart.</b> Fifth edition, from initiative to the last death save, with 339 spells and 341 monsters from the free rules (SRD 5.2.1).</p>
+    <p data-t="b4"><b>Dice nobody can bribe.</b> The Dungeon Master describes the blow. Whether it lands is up to the roll, for you and for the dragon alike.</p>
+    <a class="btn" href="play/?battle" data-t="b5">Fight a battle now</a>
+  </div>
+  <div class="wrap parade" aria-hidden="true">
+    <img loading="lazy" class="turned" src="img/fig-aldric.webp" alt=""><img loading="lazy" src="img/fig-maeve.webp" alt=""><img loading="lazy" class="turned" src="img/fig-brann.webp" alt=""><img loading="lazy" src="img/fig-zarek.webp" alt=""><img loading="lazy" class="far turned" src="img/fig-gnoll.webp" alt=""><img loading="lazy" class="far turned" src="img/fig-skeleton.webp" alt=""><img loading="lazy" class="turned" src="img/fig-orc.webp" alt=""><img loading="lazy" class="wide turned" src="img/fig-dragon.webp" alt="">
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wrap two flip">
+    <figure><img loading="lazy" data-shot="map" width="1300" height="736" alt="A painted map of a lakeside village; explored places are in colour, unexplored ones are pencil sketches" data-alt="a4"></figure>
+    <div>
+      <h2 data-t="w1">A world with a long memory</h2>
+      <p data-t="w2">The map begins as a pencil sketch. Walk into a village or climb up to a ruin, and it takes on colour, while rain moves in and the light fades.</p>
+      <p data-t="w3">The people in it have faces, tempers and plans for tomorrow. They remember your name and what you swore to them. And the dead stay dead.</p>
+    </div>
+  </div>
+  <div class="wrap faces">
+    <img loading="lazy" src="img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-thief.webp" width="320" height="320" alt="">
+  </div>
+</section>
+
+<section class="camp">
+  <img loading="lazy" data-shot="camp" width="1500" height="542" alt="Three travellers around a campfire in the woods at night" data-alt="a5">
+  <div class="wrap three">
+    <h2 data-t="c1">Turn down the lamp and listen</h2>
+    <p data-t="c2"><b>A voice by the fire.</b> With Google Gemini or ElevenLabs, the narrator whispers, hesitates and lets a silence hang.</p>
+    <p data-t="c3"><b>Speak your part.</b> Hold a button and say what you do. It works in Chrome, Edge and Safari, and nobody has to type in the middle of a sword fight.</p>
+    <p data-t="c4"><b>Music that reads the room.</b> It hums in the tavern, tightens in the dark and lifts when the fight is won. At the campfire, companions talk until someone takes the watch.</p>
+  </div>
+  <div class="wrap sketches">
+    <img loading="lazy" src="img/sketch-shore.webp" width="1000" height="671" alt="Charcoal sketch: a dwarf among the wreckage of a ship on a beach" data-alt="a6">
+    <img loading="lazy" src="img/sketch-castle.webp" width="1000" height="671" alt="Charcoal sketch: an elf watches guests arrive at a castle in the forest" data-alt="a7">
+    <img loading="lazy" src="img/sketch-wolves.webp" width="1000" height="671" alt="Charcoal sketch: a dwarf stands over two wolves in a ravine" data-alt="a8">
+  </div>
+  <p class="wrap small" data-t="c5">The game painted these pictures itself, with Google Gemini. Only the logo and the tavern above come from elsewhere. The heroes and scenes on screen are examples, and at your table pictures are optional.</p>
+</section>
+
+<section class="iron">
+  <div class="wrap two phones">
+    <div>
+      <h2 data-t="t1">Alone on a rainy evening, or every Friday with friends</h2>
+      <ul class="facts">
+        <li data-t="t2"><b>One link, and they are in.</b> Up to four of you play, each in their own browser. What you whisper to a friend stays between the two of you.</li>
+        <li data-t="t3"><b>Heroes with a past.</b> Choose one of 16 who already have their scars, or forge your own from 12 classes and 9 species and lead them to level 20.</li>
+        <li data-t="t4"><b>From the desk to the sofa.</b> Begin on the big screen and carry on with your phone.</li>
+        <li data-t="t5"><b>In your own language.</b> The tale is told in English or German. Friends who prefer the other one can still read the menus and rules in theirs.</li>
+      </ul>
+    </div>
+    <figure class="pair"><img loading="lazy" data-shot="phone-story" width="540" height="1169" alt="The story on a phone" data-alt="a9"><img loading="lazy" data-shot="phone-battle" width="540" height="1169" alt="The battle on a phone" data-alt="a10"></figure>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="brand"><img loading="lazy" src="img/mark.webp" width="34" height="34" alt="">Hearthforge</p>
+    <p><a href="credits.html" data-t="o2">Credits</a></p>
+    <p class="small"><span data-t="o3">This work includes material from the System Reference Document 5.1 and 5.2.1 by Wizards of the Coast LLC, licensed under</span> <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>. <span data-t="o4">Hearthforge is an independent project. It is not affiliated with, endorsed, sponsored or approved by Wizards of the Coast LLC.</span></p>
+  </div>
+</footer>
+<script src="de.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
