@@ -56,11 +56,11 @@
   <div class="wrap">
     <div class="gatetext">
       <h2 data-t="g1">Say anything. Then roll.</h2>
-      <p class="setting" data-t="g2">A guard bars the gate. It is late, it is raining, and he would like to go home.</p>
+      <p class="setting" data-t="g2">Midnight, rain, a locked gate. The guard holds his lantern up to your face, then to the wanted poster on the wall. It is a good likeness.</p>
       <div class="ways">
-        <button type="button" aria-pressed="false" data-t="g3">Slip him a coin</button>
-        <button type="button" aria-pressed="false" data-t="g4">Climb the wall</button>
-        <button type="button" aria-pressed="false" data-t="g5">Tell him a ghost story</button>
+        <button type="button" aria-pressed="false" data-t="g3">Say the nose is all wrong</button>
+        <button type="button" aria-pressed="false" data-t="g4">Offer him half the reward</button>
+        <button type="button" aria-pressed="false" data-t="g5">Run for the wall</button>
       </div>
       <p class="free" aria-hidden="true"><span data-t="g6">or whatever comes to mind</span><i></i></p>
     </div>
@@ -68,6 +68,7 @@
       <canvas id="die" role="img" aria-label="d20"></canvas>
       <p id="sum" data-t="g7">Pick one, or tap the die</p>
       <p id="told" role="status"></p>
+      <p class="small" id="how"></p>
     </div>
   </div>
 </section>
@@ -149,9 +150,9 @@
     <p class="mid" id="unmet" data-t="f0">You have not met him yet. <a href="#features">Roll at the gate</a>, and this becomes your story.</p>
     <p class="mid" id="met" hidden data-t="f7">This is what became of your roll at the gate.</p>
     <ol class="days">
-      <li><canvas id="kept" width="1000" height="671" aria-hidden="true"></canvas><b data-t="f3">Day 1</b><p data-day="0" data-t="f8">Your ghost story scared the guard so badly that he opened the gate.</p></li>
-      <li><div class="sketch" data-wait="500"><img loading="lazy" src="img/sketch-letter.webp" width="1000" height="671" alt="Charcoal sketch: an elf reads a letter in a tavern while a gloved figure knocks at the window" data-alt="a6"></div><b data-t="f4">Day 4</b><p data-day="1" data-t="f9">A letter from the guard: since that night, something has been scratching at his window. Now it is at yours.</p></li>
-      <li><div class="sketch" data-wait="1000"><img loading="lazy" src="img/sketch-castle.webp" width="1000" height="671" alt="Charcoal sketch: an elf watches guests arrive at a castle in the forest" data-alt="a7"></div><b data-t="f5">Day 9</b><p data-day="2" data-t="f10">The whole castle is telling your story. One of the guests knows how it ends. You never told anyone.</p></li>
+      <li><canvas id="kept" width="1000" height="671" aria-hidden="true"></canvas><b data-t="f3">Day 1</b><p data-day="0" data-t="f8">You offered the guard half the reward on your own head, and he shook on it.</p></li>
+      <li><div class="sketch" data-wait="500"><img loading="lazy" src="img/sketch-letter.webp" width="1000" height="671" alt="Charcoal sketch: an elf reads a letter in a tavern while a gloved figure knocks at the window" data-alt="a6"></div><b data-t="f4">Day 4</b><p data-day="1" data-t="f9">He writes that the money is already gone. But he has an idea, and he is knocking at the window with it.</p></li>
+      <li><div class="sketch" data-wait="1000"><img loading="lazy" src="img/sketch-castle.webp" width="1000" height="671" alt="Charcoal sketch: an elf watches guests arrive at a castle in the forest" data-alt="a7"></div><b data-t="f5">Day 9</b><p data-day="2" data-t="f10">The idea is a castle full of rich guests. He walks in at the front, as a count. You carry his bags.</p></li>
     </ol>
     <p class="mid" data-t="f2">At your table, people remember what you did, and a villain follows a plan of their own. The game draws the great moments, and in the end they become a book for you to keep.</p>
   </div>

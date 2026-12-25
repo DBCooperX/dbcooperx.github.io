@@ -53,8 +53,9 @@ figure{margin:0}
 .free{margin:14px 0 0 20px;font-style:italic;color:var(--dim)}.free i{display:inline-block;width:2px;height:1.05em;background:var(--ember);margin-left:4px;vertical-align:-.15em}
 .gatedie{text-align:center}
 #die{display:block;width:100%;height:clamp(300px,38vw,520px);cursor:pointer;touch-action:manipulation}
-#sum{margin:0 auto 6px;font:600 20px Cinzel,Georgia,serif;color:var(--dim)}#sum.good{color:#ffd48a}#sum.bad{color:#e58a68}
-#told{margin:0 auto;min-height:4.5em;font-size:clamp(21px,1.8vw,26px);line-height:1.4;max-width:25em}
+#how{margin:10px auto 0;min-height:3em;max-width:30em}
+#sum{margin:0 auto 6px;font:600 clamp(22px,2vw,28px)/1.25 Cinzel,Georgia,serif;color:var(--dim)}#sum.good{color:#ffd48a}#sum.bad{color:#e58a68}
+#told{margin:0 auto;min-height:5.6em;font-size:clamp(21px,1.8vw,26px);line-height:1.4;max-width:25em}
 
 .ask{padding-block:calc(var(--gap)*.5) var(--gap)}
 .ask h2{max-width:13em}
@@ -211,7 +212,7 @@ footer .small{max-width:92ch}
  .bar{gap:4px 6px}.bar nav a:not(.btn){display:none}.bar .brand{font-size:18px}.lang button{font-size:15px;padding:0 9px}.bar nav a{font-size:17px;padding:8px}
  .acct{gap:0}.acct .in{font-size:17px;padding:8px}.acct .btn{padding:4px 11px;font-size:14px}
  .hero::after{background:linear-gradient(0deg,var(--iron) 4%,#120e0bd9 38%,#120e0b00 72%)}
- .gate .wrap{grid-template-columns:minmax(0,1fr);gap:10px}#die{height:300px}
+ .gate .wrap{grid-template-columns:minmax(0,1fr);gap:10px}#die{height:300px}#told{min-height:7em}
  .go .btn{flex:1 1 100%}
  .heroes{grid-template-columns:repeat(2,minmax(0,1fr))}.heroes b{left:12px;bottom:54px;font-size:23px}.heroes span{left:12px;right:8px;top:calc(100% - 50px);font-size:16px}
  .moving .battle img{height:100%}.moving .battle .hold::after{background:linear-gradient(0deg,#0b0908 6%,#0b0908c0 30%,#0b090800 60%)}
