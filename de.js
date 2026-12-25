@@ -105,7 +105,7 @@ z11:"Nur einen Browser auf dem Computer, Tablet oder Handy. Installieren müsst 
 i1:"Sichere dir einen Platz",
 i2:"Noch fegen wir die Schenke aus. Lass uns deine E-Mail-Adresse da, und wir melden uns, sobald die ersten Tische offen sind. Für Erwachsene ab 18 Jahren.",
 i3:"Deine E-Mail-Adresse",
-i4:"Du bekommst eine E-Mail, um deine Adresse zu bestätigen, und eine zweite, sobald es losgeht. Mehr schicken wir dir nicht, und wir brauchen deine Adresse für nichts anderes.",
+i4:"Du bekommst eine E-Mail, um deine Adresse zu bestätigen, einen kurzen Willkommensgruss und noch eine E-Mail, sobald es losgeht. Mehr schicken wir dir nicht, und wir brauchen deine Adresse für nichts anderes.",
 i5:"Was mit deiner Adresse geschieht",
 o2:"Mitwirkende und Lizenzen",
 o1:"Datenschutz und Kontakt",
