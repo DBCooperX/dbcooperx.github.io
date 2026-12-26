@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthforge: das Fantasy-Rollenspiel mit KI als Spielleitung</title>
+<meta name="description" content="Ein Fantasy-Rollenspiel für dich allein oder mit bis zu drei Freunden. Die Spielleitung übernimmt eine KI. Direkt im Browser, mit einer Demo zum Ausprobieren.">
+<meta name="theme-color" content="#120e0b">
+<link rel="canonical" href="https://hearthforge.gg/de/">
+<link rel="alternate" hreflang="en" href="https://hearthforge.gg/">
+<link rel="alternate" hreflang="de" href="https://hearthforge.gg/de/">
+<link rel="alternate" hreflang="x-default" href="https://hearthforge.gg/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hearthforge">
+<meta property="og:locale" content="de">
+<meta property="og:url" content="https://hearthforge.gg/de/">
+<meta property="og:title" content="Hearthforge">
+<meta property="og:description" content="Setz dich ans Feuer, die Würfel liegen bereit. Ein Fantasy-Rollenspiel mit einer KI als Spielleitung, direkt im Browser.">
+<meta property="og:image" content="https://hearthforge.gg/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preload" href="../fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#scene" data-t="skip">Direkt zum Spielen</a>
+<header class="bar">
+  <a class="brand" href="#top"><img src="../img/mark.webp" width="34" height="34" alt="">Hearthforge</a>
+  <nav aria-label="Sections">
+    <a class="btn" href="#scene" data-t="n1">Spielen</a>
+    <a href="#features" data-t="n2">Das Spiel</a>
+    <a href="#plans" data-t="n3">Preise</a>
+    <a href="#questions" data-t="n6">Fragen</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Sprache">
+    <button id="lang-en" type="button" lang="en" aria-pressed="false">English</button>
+    <button id="lang-de" type="button" lang="de" aria-pressed="true">Deutsch</button>
+  </div>
+  <div class="acct"><a class="btn quiet" href="#join" data-t="cta1">Platz sichern</a></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <picture>
+    <source media="(max-width:700px)" srcset="../img/tavern-phone.webp">
+    <img class="tavern" src="../img/tavern.webp" alt="" fetchpriority="high">
+  </picture>
+  <div class="glow" aria-hidden="true"></div>
+  <canvas class="embers" data-from=".66,.6" aria-hidden="true"></canvas>
+  <div class="herotext">
+    <img class="logo" src="../img/logo.webp" width="620" height="452" alt="Hearthforge">
+    <h1 data-t="h1">Setz dich ans Feuer. Die Würfel liegen bereit.</h1>
+    <p data-t="lead">Ein Fantasy-Rollenspiel für dich allein oder mit bis zu drei Freunden, direkt im Browser. Die Spielleitung übernimmt eine KI, und die hat immer Zeit.</p>
+    <p class="go"><a class="btn" href="../play/?lang=de" data-t="cta2">Demo gratis spielen</a><a class="btn quiet" href="#join" data-t="cta1">Platz sichern</a></p>
+    <p class="soon" data-t="h0">Die Demo ist schon da. Die Vollversion ist noch in Arbeit: Sichere dir einen Platz, und wir sagen dir Bescheid, sobald es losgeht.</p>
+  </div>
+</section>
+
+<section class="gate" id="features">
+  <div class="wrap">
+    <div class="gatetext">
+      <h2 data-t="g1">Sag, was du tust. Dann wird gewürfelt.</h2>
+      <p class="setting" data-t="g2">Mitternacht, Regen, das Tor ist zu. Der Wächter hält dir die Laterne vors Gesicht und leuchtet dann auf den Steckbrief an der Wand. Du bist gut getroffen.</p>
+      <div class="ways">
+        <button type="button" aria-pressed="false" data-t="g3">Sagen, dass die Nase nicht stimmt</button>
+        <button type="button" aria-pressed="false" data-t="g4">Ihm die halbe Belohnung anbieten</button>
+        <button type="button" aria-pressed="false" data-t="g5">Über die Mauer flüchten</button>
+      </div>
+      <p class="free" aria-hidden="true"><span data-t="g6">oder was dir sonst einfällt</span><i></i></p>
+    </div>
+    <div class="gatedie">
+      <canvas id="die" role="img" aria-label="d20"></canvas>
+      <p id="sum" data-t="g7">Wähl etwas aus oder tipp auf den Würfel</p>
+      <p id="told" role="status"></p>
+      <p class="small" id="how"></p>
+    </div>
+  </div>
+</section>
+
+<section class="cast" id="scene">
+  <div class="wrap">
+    <h2 data-t="y4">Wer bist du heute Abend?</h2>
+    <p class="mid" data-t="y3">Tipp auf einen Helden, und «Das Siegel der Rose» beginnt: eine ganze Geschichte, etwa eine halbe Stunde lang. Gratis und gleich hier im Browser.</p>
+    <div class="heroes">
+    <a class="lean" href="../play/?lang=de&amp;hero=brann"><img loading="lazy" src="../img/hero-brann.webp" width="420" height="420" alt=""><b>Brann</b><span data-t="hb">Der Zwerg mit dem verbeulten Schild</span></a>
+    <a class="lean" href="../play/?lang=de&amp;hero=maeve"><img loading="lazy" src="../img/hero-maeve.webp" width="420" height="420" alt=""><b>Maeve</b><span data-t="hm">Die Hüterin des Herdfeuers</span></a>
+    <a class="lean" href="../play/?lang=de&amp;hero=zarek"><img loading="lazy" src="../img/hero-zarek.webp" width="420" height="420" alt=""><b>Zarek</b><span data-t="hz">Der Magier, den keine Akademie haben wollte</span></a>
+    <a class="lean" href="../play/?lang=de&amp;hero=aldric"><img loading="lazy" src="../img/hero-aldric.webp" width="420" height="420" alt=""><b>Aldric</b><span data-t="ha">Der Ritter mit den silbernen Schuppen</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <h2 data-t="q1">Tu etwas, womit niemand rechnet</h2>
+    <p class="mid" data-t="q2">Schreib oder sag einfach, was du vorhast. Die KI geht darauf ein und erzählt weiter.</p>
+    <div class="table">
+      <p class="mine"><span id="mine"></span></p>
+      <p id="answer" aria-live="polite"></p>
+      <div class="typing" aria-hidden="true"><span id="typing"></span><i></i></div>
+    </div>
+    <p class="after"><button class="btn quiet" type="button" id="another" data-t="q3">Noch eine Idee</button><span class="small" data-t="q4">Diese Beispiele haben wir vorbereitet</span></p>
+  </div>
+</section>
+
+<section class="yardpart">
+  <div class="yard">
+    <img loading="lazy" class="dark" src="../img/de-yard.webp" width="1600" height="796" alt="">
+    <img loading="lazy" class="lit" src="../img/de-yard.webp" width="1600" height="796" alt="Ein Kampf im Regen hinter einer Schenke: Laternenlicht auf nassem Pflaster, Fachwerkhäuser um den Hof" data-alt="a12">
+    <div class="eyes" aria-hidden="true"><i style="left:61%;top:34%"></i><i style="left:83%;top:52%"></i><i style="left:72%;top:74%"></i></div>
+    <canvas class="rain" aria-hidden="true"></canvas>
+  </div>
+  <div class="wrap under">
+    <h2 data-t="d1">Da hinten bewegt sich etwas</h2>
+    <p data-t="d2">Du hast die Laterne. Alles ausserhalb ihres Lichts bleibt im Dunkeln.</p>
+  </div>
+</section>
+
+<section class="battle" data-scene="battle">
+  <div class="hold">
+    <picture>
+      <source media="(max-width:700px)" srcset="../img/de-phone-battle.webp">
+      <img loading="lazy" src="../img/de-board.webp" width="1450" height="796" alt="Ein Kampf in den Ruinen: Vier Helden stehen einem weissen Drachen gegenüber" data-alt="a3">
+    </picture>
+    <div class="beats wrap">
+      <h2 class="beat on" data-t="b1">Und dann zieht einer das Schwert</h2>
+      <p class="beat" data-t="b2"><b>Kein Kampfplatz gleicht dem anderen.</b> Dich erwarten gemalte Schauplätze, flackernde Fackeln und Mauern, hinter denen du in Deckung gehst.</p>
+      <p class="beat" data-t="b4"><b>Die Würfel sind unbestechlich.</b> Gespielt wird nach den Regeln der fünften Edition, und an die hält sich auch der Drache.</p>
+    </div>
+  </div>
+</section>
+
+<section class="foes">
+  <div class="wrap parade" aria-hidden="true">
+    <img loading="lazy" class="turned" src="../img/fig-aldric.webp" alt=""><img loading="lazy" src="../img/fig-maeve.webp" alt=""><img loading="lazy" class="turned" src="../img/fig-brann.webp" alt=""><img loading="lazy" src="../img/fig-zarek.webp" alt=""><img loading="lazy" class="far turned" src="../img/fig-gnoll.webp" alt=""><img loading="lazy" class="far turned" src="../img/fig-skeleton.webp" alt=""><img loading="lazy" class="turned" src="../img/fig-orc.webp" alt=""><img loading="lazy" class="wide turned" src="../img/fig-dragon.webp" alt="">
+  </div>
+  <p class="wrap count" data-t="b3"><b>341</b> Monster. <b>339</b> Zauber. Du bist dran.</p>
+  <p class="mid2"><a class="btn" href="../play/?lang=de&amp;battle" data-t="b5">Jetzt kämpfen</a></p>
+</section>
+
+<section class="land" data-scene="land">
+  <div class="hold">
+    <div class="sheet">
+      <img loading="lazy" class="pencil" src="../img/de-land.webp" width="1274" height="672" alt="">
+      <img loading="lazy" class="colour" src="../img/de-land.webp" width="1274" height="672" alt="Gemalte Karte eines Dorfs am See; erkundete Orte sind farbig, unbekannte nur skizziert" data-alt="a4">
+    </div>
+    <div class="landtext">
+      <h2 data-t="w1">Mit jedem Schritt bekommt die Karte Farbe</h2>
+      <p data-t="w2">Du ziehst durch Wälder, Sümpfe und Hochland bis ans Meer. Unterwegs schlägt das Wetter um, Gerüchte machen die Runde, und mancher Auftrag hat einen Haken.</p>
+    </div>
+  </div>
+</section>
+
+<section class="camp">
+  <img loading="lazy" src="../img/de-camp.webp" width="1500" height="542" alt="Drei Reisende nachts am Lagerfeuer im Wald" data-alt="a5">
+  <canvas class="embers" data-from=".5,.62" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 data-t="c1">Schliess die Augen</h2>
+    <button type="button" id="hear" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-t="c2">Dem Erzähler lauschen</span></button>
+    <p data-t="c3">Er flüstert, stockt und lässt dich zappeln, und die Musik geht mit. Antworten kannst du auch mit deiner Stimme.</p>
+  </div>
+</section>
+
+<section class="paper threads" id="guard">
+  <div class="wrap">
+    <h2 data-t="f1">Der Wächter hat dich nicht vergessen</h2>
+    <p class="mid" id="unmet" data-t="f0">Ihr kennt euch noch gar nicht. <a href="#features">Würfle zuerst am Tor</a>, dann steht hier deine eigene Geschichte.</p>
+    <p class="mid" id="met" hidden data-t="f7">Das hast du nun von deinem Wurf am Tor.</p>
+    <ol class="days">
+      <li><canvas id="kept" width="1000" height="671" aria-hidden="true"></canvas><b data-t="f3">Tag 1</b><p data-day="0" data-t="f8">Du hast dem Wächter die halbe Belohnung für deinen eigenen Kopf angeboten, und er hat eingeschlagen.</p></li>
+      <li><div class="sketch" data-wait="500"><img loading="lazy" src="../img/sketch-letter.webp" width="1000" height="671" alt="Kohlezeichnung: Eine Elfe liest in einer Schenke einen Brief, während eine Gestalt mit Handschuhen ans Fenster klopft" data-alt="a6"></div><b data-t="f4">Tag 4</b><p data-day="1" data-t="f9">Er schreibt dir, dass das Geld schon weg ist. Er hätte da aber eine Idee, und mit der klopft er gerade ans Fenster.</p></li>
+      <li><div class="sketch" data-wait="1000"><img loading="lazy" src="../img/sketch-castle.webp" width="1000" height="671" alt="Kohlezeichnung: Eine Elfe beobachtet Gäste, die vor einem Schloss im Wald eintreffen" data-alt="a7"></div><b data-t="f5">Tag 9</b><p data-day="2" data-t="f10">Die Idee ist ein Schloss voller reicher Gäste. Er geht vorne hinein, als Graf. Du trägst sein Gepäck.</p></li>
+    </ol>
+    <p class="mid" data-t="f2">Die Leute vergessen nicht, was du getan hast, und irgendwo schmiedet ein Gegenspieler seine eigenen Pläne. Die grossen Momente hält das Spiel in Bildern fest. Am Ende hast du ein Buch mit eurer ganzen Geschichte.</p>
+  </div>
+</section>
+
+<section class="mood" data-mood="heroic">
+  <img loading="lazy" src="../img/tavern.webp" width="1920" height="1072" alt="">
+  <div class="wrap">
+    <h2 data-t="m1">Eine Tür, fünf Geschichten</h2>
+    <p id="opening" aria-live="polite"></p>
+    <div class="moods">
+      <button type="button" value="heroic" aria-pressed="true" data-t="m2">Heldenhaft</button><button type="button" value="grim" aria-pressed="false" data-t="m3">Düster</button><button type="button" value="comic" aria-pressed="false" data-t="m4">Humorvoll</button><button type="button" value="cosy" aria-pressed="false" data-t="m5">Gemütlich</button><button type="button" value="strange" aria-pressed="false" data-t="m6">Geheimnisvoll</button>
+    </div>
+    <p class="small" data-t="m7">Du bestimmst, wie düster es wird, wie lange ihr spielt und wie streng die Regeln sind. Bring eine eigene Idee mit oder ein Abenteuer, das du als PDF besitzt.</p>
+  </div>
+</section>
+
+<section class="full" id="full">
+  <div class="wrap">
+    <h2 data-t="r1">Lust auf mehr? Die Demo ist nur der Anfang.</h2>
+    <div class="versus"><p data-t="r2">Die Demo</p><p data-t="r3">Die Vollversion</p></div>
+    <ul class="steps">
+      <li><span data-t="r1a">Eine fertige Geschichte</span><b data-t="r1b">Immer wieder eine neue</b></li>
+      <li><span data-t="r2a">Du wählst vor allem aus Vorschlägen</span><b data-t="r2b">Du tust, was dir gerade einfällt</b></li>
+      <li><span data-t="r3a">Vier Helden zur Auswahl</span><b data-t="r3b">Dein eigener Held, bis Stufe 20</b></li>
+      <li><span data-t="r4a">Du spielst allein</span><b data-t="r4b">Allein oder mit bis zu drei Freunden</b></li>
+      <li><span data-t="r5a">Nach etwa einer halben Stunde ist Schluss</span><b data-t="r5b">Kampagnen für viele Abende</b></li>
+    </ul>
+    <p class="mid" data-t="r4">Die Vollversion läuft mit Cinders, und an jedem neuen Tisch sind die ersten 100 gratis. Sichere dir einen Platz, dann sagen wir dir Bescheid, sobald es losgeht.</p>
+    <p class="go"><a class="btn" href="#join" data-t="cta1">Platz sichern</a><a class="btn quiet" href="#plans" data-t="r5">Was kosten Cinders?</a></p>
+  </div>
+</section>
+
+<section class="chestpart">
+  <div class="wrap">
+    <h2 data-t="x1">Die Truhe ist noch lange nicht leer</h2>
+    <div class="bento">
+      <article class="lean journal"><h3 data-t="j1">«Wer war das noch mal?»</h3><p data-t="j2">Steht im Tagebuch. Das führt sich von selbst.</p><img loading="lazy" src="../img/de-people.webp" width="1200" height="861" alt="Das Tagebuch, aufgeschlagen bei den Personen: links die Porträts, rechts, was über einen Ritter bekannt ist" data-alt="a14"></article>
+      <article class="lean phone"><h3 data-t="t4">Vom Schreibtisch aufs Sofa</h3><p data-t="t5">Fang am Computer an und spiel auf dem Handy weiter, auf Deutsch oder Englisch.</p><img loading="lazy" src="../img/de-phone-story.webp" width="540" height="1169" alt="Die Geschichte auf dem Handy" data-alt="a9"></article>
+      <article class="lean talk"><h3 data-t="t1">Ein Link, und alle sind dabei</h3><p data-t="t2">Ihr spielt bis zu viert, und geflüstert wird unter vier Augen.</p>
+        <div class="bubbles" aria-hidden="true"><q data-t="t6">Trau der Vögtin nicht.</q><q data-t="t7">Zu spät, ich habe ihr gerade unser Pferd verkauft.</q><q data-t="t8">Wir haben ein Pferd?</q></div></article>
+      <article class="lean loot"><h3 data-t="v1">239 magische Gegenstände</h3><p data-t="v2">Und ein einziger Rucksack. Viel Glück.</p><img loading="lazy" src="../img/de-inv.webp" width="1100" height="849" alt="Das Inventar: der Held als gemalte Figur zwischen den Ausrüstungsplätzen, daneben der Rucksack" data-alt="a13"></article>
+      <article class="lean people"><h3 data-t="w3">Hier vergisst dich niemand</h3><p data-t="w4">Versprochen ist versprochen, und die Leute merken sich das. Wer es zu weit treibt, zieht bald ohne Gefährten weiter.</p><div class="faces" aria-hidden="true"><div><img loading="lazy" src="../img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-thief.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-thief.webp" width="320" height="320" alt=""></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="plans">
+  <canvas class="embers" data-from=".5,.95" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 data-t="k1">Jede Geschichte braucht ein Feuer</h2>
+    <p class="mid" data-t="k2">Und jedes Feuer braucht Glut. Bei uns heisst sie Cinders: Eine Antwort der KI verbraucht etwa fünf bis sechs, Stimme und Bilder inklusive. Ein Abo gibt es nicht, und deine Freunde spielen gratis mit.</p>
+    <div class="packs">
+      <article class="lean"><p class="many">100</p><h3 data-t="p1">Zum Anfeuern</h3><p class="cost" data-t="p2">Gratis</p><p data-t="p3">Etwa 18 Antworten für jeden neuen Tisch</p></article>
+      <article class="lean"><p class="many">500</p><h3 data-t="p5">Eine Handvoll</h3><p class="cost">$10</p><p data-t="p7">Etwa 90 Antworten, also fast ein langer Abend</p></article>
+      <article class="lean big"><p class="many" data-t="p9">1300</p><h3 data-t="p10">Ein voller Korb</h3><p class="cost">$25</p><p data-t="p11">Etwa 235 Antworten, also gut zwei lange Abende</p></article>
+    </div>
+    <p class="go"><a class="btn" href="#join" data-t="cta1">Platz sichern</a></p>
+    <p class="small mid" data-t="k3">Noch kannst du keine Cinders kaufen, und heute bezahlst du nichts. Die Preise sind geplant, enthalten die Mehrwertsteuer und können sich noch ändern. Wer einen Tisch eröffnet, bezahlt die Cinders für alle, und jeder am Tisch sieht, wie viele noch übrig sind. Gekaufte Cinders verfallen nicht, und was du nicht verbraucht hast, kannst du innerhalb von 14 Tagen zurückgeben. Spielleitung, Bilder und Stimme stammen von einer KI. Ab 18 Jahren.</p>
+  </div>
+</section>
+
+<section class="iron" id="questions">
+  <div class="wrap faq">
+    <h2 data-t="z1">Fragen am Tresen</h2>
+    <details><summary data-t="z12">Wann kommt die Vollversion?</summary><p data-t="z13">Ein Datum gibt es noch nicht. Sichere dir einen Platz, dann bekommst du eine E-Mail, sobald es losgeht. Die Demo kannst du jetzt schon spielen.</p></details>
+    <details><summary data-t="z2">Muss ich die Regeln kennen?</summary><p data-t="z3">Nein. Sag einfach, was du vorhast. Das Spiel rechnet für dich, sagt dir, wann du würfeln musst, und erklärt dir jeden Begriff. Und wenn du die Regeln auswendig kannst: Sie sind alle da.</p></details>
+    <details><summary data-t="z4">Ist der Spielleiter wirklich eine KI?</summary><p data-t="z5">Ja. Sie erzählt die Geschichte, spielt alle, denen du begegnest, und leiht ihnen ihre Stimme. Auch die Bilder malt eine KI. An den Würfeln und den Regeln kann sie nicht drehen, und was dein Held tut, entscheidest immer du.</p></details>
+    <details><summary data-t="z6">Und wenn wir einen Kampf verlieren?</summary><p data-t="z7">Dann geht die Geschichte trotzdem weiter. Wer überlebt hat, wacht am nächsten Morgen auf, verletzt und mit weniger Gold im Beutel.</p></details>
+    <details><summary data-t="z8">Müssen wir an einem Abend fertig werden?</summary><p data-t="z9">Nein. Hört auf, wann ihr wollt, auch mitten im Kampf. Beim nächsten Mal macht ihr genau dort weiter.</p></details>
+    <details><summary data-t="z10">Was brauchen wir dafür?</summary><p data-t="z11">Einen Browser auf dem Computer, Tablet oder Handy. Und jemanden, der immer «nur noch eine Szene» sagt. Installieren müsst ihr nichts.</p></details>
+  </div>
+</section>
+
+<section class="last" id="join">
+  <img class="tavern" loading="lazy" src="../img/tavern.webp" width="1920" height="1072" alt="">
+  <canvas class="embers" data-from=".66,.6" aria-hidden="true"></canvas>
+  <div class="wrap join">
+    <div>
+      <h2 data-t="i1">Wir halten dir einen Platz frei</h2>
+      <p data-t="i2">Wir richten gerade noch die Schenke her. Lass uns deine E-Mail-Adresse da, dann melden wir uns, sobald es losgeht. Ab 18 Jahren.</p>
+      <form id="list" method="post">
+        <label for="email" data-t="i3">Deine E-Mail-Adresse</label>
+        <div class="line"><input id="email" name="EMAIL" type="email" autocomplete="email" required maxlength="254" placeholder="mara@example.com"><button class="btn" type="submit" data-t="cta1">Platz sichern</button></div>
+        <input class="trap" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="en">
+        <p class="small" id="said" role="status" data-t="i4">Zuerst bekommst du eine E-Mail, mit der du deine Adresse bestätigst, dann einen kurzen Willkommensgruss und später die Nachricht, dass es losgeht. Mehr schicken wir dir nicht, und nur dafür brauchen wir deine Adresse.</p>
+        <p class="small"><a href="../privacy.html?lang=de" data-t="i5">Was mit deiner Adresse passiert</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="brand"><img loading="lazy" src="../img/mark.webp" width="34" height="34" alt="">Hearthforge</p>
+    <p><a href="../credits.html?lang=de" data-t="o2">Mitwirkende und Lizenzen</a> <a href="../privacy.html?lang=de" data-t="o1">Datenschutz und Kontakt</a></p>
+    <p class="small"><span data-t="o3">Dieses Werk enthält Material aus dem System Reference Document 5.1 und 5.2.1 von Wizards of the Coast LLC, lizenziert unter</span> <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>. <span data-t="o4">Hearthforge ist ein unabhängiges Projekt. Es ist nicht mit Wizards of the Coast LLC verbunden und wird von Wizards weder unterstützt noch gesponsert oder genehmigt.</span></p>
+  </div>
+</footer>
+<script src="../page.js"></script>
+<script src="../fx.js"></script>
+</body>
+</html>

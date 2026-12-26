@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://hearthforge.gg/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hearthforge.gg/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hearthforge.gg/de/"/>
+  </url>
+  <url>
+    <loc>https://hearthforge.gg/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hearthforge.gg/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hearthforge.gg/de/"/>
+  </url>
+  <url><loc>https://hearthforge.gg/play/</loc></url>
+</urlset>

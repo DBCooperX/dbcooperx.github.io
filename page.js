@@ -1,34 +1,31 @@
 {
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-let lang = 'en';
+const KEY = 'hearthforge.site.lang', asked = new URLSearchParams(location.search).get('lang');
+const keep = (l) => { try { localStorage.setItem(KEY, l); } catch { /* private window */ } };
+const root = document.documentElement;
 
-// ---- language: English stands in the page, German in de.js
-const EN = {};
-$$('[data-t]').forEach((e) => { EN[e.dataset.t] = e.innerHTML; });
-$$('[data-alt]').forEach((e) => { EN[e.dataset.alt] = e.alt; });
-function setLang(l) {
-  lang = l;
-  const T = l === 'de' ? window.DE : EN;
-  document.documentElement.lang = l === 'de' ? 'de-CH' : 'en';
-  $$('[data-t]').forEach((e) => { e.innerHTML = T[e.dataset.t] ?? EN[e.dataset.t]; });
-  $$('[data-alt]').forEach((e) => { e.alt = T[e.dataset.alt] ?? EN[e.dataset.alt]; });
-  $$('[data-shotset]').forEach((e) => { e.srcset = `img/${l}-${e.dataset.shotset}.webp`; });
-  $$('[data-shot]').forEach((e) => { e.src = `img/${l}-${e.dataset.shot}.webp`; });
-  $$('[data-l]').forEach((e) => { e.hidden = e.dataset.l !== l; });
-  for (const k of ['en', 'de']) $(`#lang-${k}`).setAttribute('aria-pressed', String(k === l));
-  document.dispatchEvent(new CustomEvent('lang'));
-}
-let saved = null;
-try { saved = localStorage.getItem('hearthforge.site.lang'); } catch { /* private window */ }
-const wanted = ['#de', '#en'].includes(location.hash) ? location.hash.slice(1) : saved ?? ((navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en');
-setLang(wanted === 'de' ? 'de' : 'en');
-for (const k of ['en', 'de']) $(`#lang-${k}`).addEventListener('click', () => { setLang(k); try { localStorage.setItem('hearthforge.site.lang', k); } catch { /* private window */ } });
-
-// ---- sign in: there are no accounts yet
-const door = $('#signin');
-if (door) {
-  $$('a[href="#signin"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); door.showModal(); }));
-  door.addEventListener('close', () => { if (door.returnValue === 'join') { door.returnValue = ''; location.hash = '#join'; $('#email').focus({ preventScroll: true }); } });
+// ---- language: the homepage has a page for each (/ and /de/); the small pages hold both and show one
+if ($('[data-l]')) {
+  const show = (l) => {
+    root.lang = l === 'de' ? 'de-CH' : 'en';
+    $$('[data-l]').forEach((e) => { e.hidden = e.dataset.l !== l; });
+    for (const k of ['en', 'de']) $(`#lang-${k}`).setAttribute('aria-pressed', String(k === l));
+    $('.brand').href = l === 'de' ? 'de/' : './?lang=en';
+  };
+  let l = asked;
+  try { l = l || localStorage.getItem(KEY); } catch { /* private window */ }
+  show((l || navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en');
+  for (const k of ['en', 'de']) $(`#lang-${k}`).addEventListener('click', () => { show(k); keep(k); });
+} else {
+  const now = root.lang.startsWith('de') ? 'de' : 'en';
+  if (asked === now) keep(now);
+  for (const k of ['en', 'de']) $(`#lang-${k}`)?.addEventListener('click', () => {
+    if (k === now) return;
+    keep(k);
+    // Go on reading at the same place.
+    const at = $$('main [id]').filter((e) => e.matches('section') && e.getBoundingClientRect().top < innerHeight / 2).pop();
+    location.href = (k === 'de' ? 'de/' : '../?lang=en') + (at ? `#${at.id}` : '');
+  });
 }
 
 // ---- the waiting list. LIST is the address of the mail service's form, which confirms every address by email.
@@ -36,19 +33,19 @@ if (door) {
 const LIST = 'https://72c01307.sibforms.com/serve/MUIFAEzQ_RxPINBWBP1tM94G65A-U3zJQfgraNDzwxKYWLMJuO-1w0zBTgCUws8bm27bIadpSrxZRQkqYSQr6KOhF9wsEOw7nStCf_IubZbg8Dt1dQBDbg-Z0LPYxE58sHYTe9ERckuRwLc2_8BoujIMciJOqeVJK37YE_tw7SILbym-JOOB18TI7L4baPjVEPBTmoc0iXE3-kCCbw==';
 const list = $('#list');
 if (list) {
-  const say = (key, en) => { $('#said').textContent = lang === 'de' ? window.DE[key] : en; };
+  const german = root.lang.startsWith('de'), say = (en, de) => { $('#said').textContent = german ? de : en; };
   list.addEventListener('submit', async (e) => {
     e.preventDefault();
     const button = list.querySelector('button');
     button.disabled = true;
-    list.elements.locale.value = lang;
+    list.elements.locale.value = german ? 'de' : 'en';
     try {
       const answer = await fetch(`${LIST}?isAjax=1`, { method: 'POST', body: new FormData(list), credentials: 'omit' });
       if (!answer.ok || (await answer.json()).success !== true) throw new Error('refused');
       list.reset();
-      say('i7', 'Almost there. Look in your inbox and click the link in our email, and the seat is yours.');
+      say('Almost there. Look in your inbox and click the link in our email, and the seat is yours.', 'Fast geschafft. Schau in dein Postfach und klick auf den Link in unserer E-Mail, dann gehört der Platz dir.');
     } catch {
-      say('i6', 'That did not work, and your address was not saved. Please try again in a moment.');
+      say('That did not work, and your address was not saved. Please try again in a moment.', 'Das hat leider nicht geklappt, und deine Adresse wurde nicht gespeichert. Versuch es bitte gleich noch einmal.');
     }
     button.disabled = false;
   });

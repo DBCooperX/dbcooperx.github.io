@@ -3,6 +3,7 @@
 {
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ROOT = new URL('.', document.currentScript.src).pathname;
 const de = () => document.documentElement.lang.startsWith('de');
 const say = (o) => o[de() ? 1 : 0];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -204,7 +205,6 @@ if (die) {
   };
   ways.forEach((b, i) => b.addEventListener('click', () => act(i)));
   die.addEventListener('click', () => { const i = ways.findIndex((b) => b.getAttribute('aria-pressed') === 'true'); act(i < 0 ? Math.floor(Math.random() * 3) : i); });
-  document.addEventListener('lang', () => { retell(); if (last && !busy) { clearInterval(typing); score(); told.textContent = say(last.w[last.kind]); } });
 }
 
 // ---- a player's idea is typed, and the Dungeon Master answers it
@@ -227,7 +227,6 @@ if (table) {
     await rest(reply.split(' ').length * 70 + 4200); if (me !== run || at === IDEAS.length - 1) return; at += 1; tell();
   };
   $('#another').addEventListener('click', () => { at = (at + 1) % IDEAS.length; tell(); });
-  document.addEventListener('lang', () => { if (run || calm) { run += 1; show(); } });
   if (calm) show(); else new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); tell(); } }, { threshold: .4 }).observe(table);
 }
 
@@ -246,20 +245,20 @@ if (mood) {
     mood.dataset.mood = b.value; $$('.moods button').forEach((q) => q.setAttribute('aria-pressed', String(q === b))); set();
     if (!calm) line.animate([{ opacity: 0, transform: 'translateY(14px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }));
-  document.addEventListener('lang', set); set();
+  set();
 }
 
 // ---- the narrator by the fire
 const hear = $('#hear');
 if (hear) {
-  const FILE = ['play/voice/en/09yztcqkqu4.mp3', 'play/voice/de/1kb41qmq1qt.mp3'], voice = new Audio(), tune = new Audio(); voice.preload = tune.preload = 'none'; tune.loop = true;
+  const FILE = [ROOT + 'play/voice/en/09yztcqkqu4.mp3', ROOT + 'play/voice/de/1kb41qmq1qt.mp3'], voice = new Audio(), tune = new Audio(); voice.preload = tune.preload = 'none'; tune.loop = true;
   const stop = () => { voice.pause(); tune.pause(); hear.setAttribute('aria-pressed', 'false'); };
   voice.addEventListener('ended', () => setTimeout(stop, 1800)); voice.addEventListener('error', stop);
   hear.addEventListener('click', () => {
     if (hear.getAttribute('aria-pressed') === 'true') return stop();
-    hear.setAttribute('aria-pressed', 'true'); voice.src = say(FILE); tune.src = 'play/sound/camp-1.mp3'; tune.volume = .22; voice.play().catch(stop); tune.play().catch(() => {});
+    hear.setAttribute('aria-pressed', 'true'); voice.src = say(FILE); tune.src = ROOT + 'play/sound/camp-1.mp3'; tune.volume = .22; voice.play().catch(stop); tune.play().catch(() => {});
   });
-  document.addEventListener('lang', stop); document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 }
 
 // ---- the full game lights up line by line

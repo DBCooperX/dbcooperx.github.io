@@ -7,7 +7,18 @@
 <meta name="description" content="A fantasy roleplaying game for you and up to three friends, with an AI Dungeon Master, in your browser.">
 <meta name="theme-color" content="#120e0b">
 <link rel="canonical" href="https://hearthforge.gg/">
+<link rel="alternate" hreflang="en" href="https://hearthforge.gg/">
+<link rel="alternate" hreflang="de" href="https://hearthforge.gg/de/">
+<link rel="alternate" hreflang="x-default" href="https://hearthforge.gg/">
+<!-- english only --><script>
+// Whoever reads German goes to the German page, unless they have asked for English.
+{ let l = new URLSearchParams(location.search).get('lang') || { '#de': 'de', '#en': 'en' }[location.hash];
+  try { l = l || localStorage.getItem('hearthforge.site.lang'); } catch { /* private window */ }
+  if ((l || navigator.language || '').toLowerCase().startsWith('de')) location.replace('de/' + (location.hash === '#de' ? '' : location.hash)); }
+</script><!-- /english only -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Hearthforge">
+<meta property="og:locale" content="en">
 <meta property="og:url" content="https://hearthforge.gg/">
 <meta property="og:title" content="Hearthforge">
 <meta property="og:description" content="Pull up a chair. The night is young and the dice are warm. A fantasy roleplaying game with an AI Dungeon Master, in your browser.">
@@ -26,14 +37,14 @@
   <nav aria-label="Sections">
     <a class="btn" href="#scene" data-t="n1">Play</a>
     <a href="#features" data-t="n2">The game</a>
-    <a href="#plans" data-t="n3">Cinders</a>
+    <a href="#plans" data-t="n3">Prices</a>
     <a href="#questions" data-t="n6">Questions</a>
   </nav>
   <div class="lang" role="group" aria-label="Language / Sprache">
     <button id="lang-en" type="button" lang="en" aria-pressed="true">English</button>
     <button id="lang-de" type="button" lang="de" aria-pressed="false">Deutsch</button>
   </div>
-  <div class="acct"><a class="in" href="#signin" data-t="n5">Sign in</a><a class="btn quiet" href="#join" data-t="n4">Register</a></div>
+  <div class="acct"><a class="btn quiet" href="#join" data-t="cta1">Save your seat</a></div>
 </header>
 
 <main id="top">
@@ -48,7 +59,8 @@
     <img class="logo" src="img/logo.webp" width="620" height="452" alt="Hearthforge">
     <h1 data-t="h1">Pull up a chair. The dice are warm.</h1>
     <p data-t="lead">A fantasy roleplaying game for one to four players, with an AI Dungeon Master who never tires. In your browser.</p>
-    <p class="go"><a class="btn" href="play/" data-t="cta2">Play now, free</a><a class="btn quiet" href="#join" data-t="cta1">Save your seat</a></p>
+    <p class="go"><a class="btn" href="play/?lang=en" data-t="cta2">Play the demo, free</a><a class="btn quiet" href="#join" data-t="cta1">Save your seat</a></p>
+    <p class="soon" data-t="h0">The demo is ready. The full game is still in the making: save your seat, and we will tell you when it opens.</p>
   </div>
 </section>
 
@@ -73,9 +85,22 @@
   </div>
 </section>
 
+<section class="cast" id="scene">
+  <div class="wrap">
+    <h2 data-t="y4">Who are you tonight?</h2>
+    <p class="mid" data-t="y3">Pick a hero, and “The Seal of the Rose” begins: a complete tale of about half an hour. Free, right here, nothing to install.</p>
+    <div class="heroes">
+    <a class="lean" href="play/?lang=en&amp;hero=brann"><img loading="lazy" src="img/hero-brann.webp" width="420" height="420" alt=""><b>Brann</b><span data-t="hb">The dwarf with the dented shield</span></a>
+    <a class="lean" href="play/?lang=en&amp;hero=maeve"><img loading="lazy" src="img/hero-maeve.webp" width="420" height="420" alt=""><b>Maeve</b><span data-t="hm">The keeper of the hearth-fire</span></a>
+    <a class="lean" href="play/?lang=en&amp;hero=zarek"><img loading="lazy" src="img/hero-zarek.webp" width="420" height="420" alt=""><b>Zarek</b><span data-t="hz">The mage no academy would have</span></a>
+    <a class="lean" href="play/?lang=en&amp;hero=aldric"><img loading="lazy" src="img/hero-aldric.webp" width="420" height="420" alt=""><b>Aldric</b><span data-t="ha">The knight with silver scales</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="ask" id="ask">
   <div class="wrap">
-    <h2 data-t="q1">Or do something nobody planned for</h2>
+    <h2 data-t="q1">Do something nobody planned for</h2>
     <p class="mid" data-t="q2">You write or say what you do, in your own words. The Dungeon Master takes it from there.</p>
     <div class="table">
       <p class="mine"><span id="mine"></span></p>
@@ -88,8 +113,8 @@
 
 <section class="yardpart">
   <div class="yard">
-    <img loading="lazy" class="dark" data-shot="yard" width="1600" height="796" alt="">
-    <img loading="lazy" class="lit" data-shot="yard" width="1600" height="796" alt="A fight in the rain behind a tavern: lantern light on wet cobbles, half-timbered houses around the yard" data-alt="a12">
+    <img loading="lazy" class="dark" src="img/en-yard.webp" width="1600" height="796" alt="">
+    <img loading="lazy" class="lit" src="img/en-yard.webp" width="1600" height="796" alt="A fight in the rain behind a tavern: lantern light on wet cobbles, half-timbered houses around the yard" data-alt="a12">
     <div class="eyes" aria-hidden="true"><i style="left:61%;top:34%"></i><i style="left:83%;top:52%"></i><i style="left:72%;top:74%"></i></div>
     <canvas class="rain" aria-hidden="true"></canvas>
   </div>
@@ -102,8 +127,8 @@
 <section class="battle" data-scene="battle">
   <div class="hold">
     <picture>
-      <source media="(max-width:700px)" data-shotset="phone-battle">
-      <img loading="lazy" data-shot="board" width="1450" height="796" alt="A battle in the ruins: four heroes face a white dragon" data-alt="a3">
+      <source media="(max-width:700px)" srcset="img/en-phone-battle.webp">
+      <img loading="lazy" src="img/en-board.webp" width="1450" height="796" alt="A battle in the ruins: four heroes face a white dragon" data-alt="a3">
     </picture>
     <div class="beats wrap">
       <h2 class="beat on" data-t="b1">Then someone draws a sword</h2>
@@ -118,14 +143,14 @@
     <img loading="lazy" class="turned" src="img/fig-aldric.webp" alt=""><img loading="lazy" src="img/fig-maeve.webp" alt=""><img loading="lazy" class="turned" src="img/fig-brann.webp" alt=""><img loading="lazy" src="img/fig-zarek.webp" alt=""><img loading="lazy" class="far turned" src="img/fig-gnoll.webp" alt=""><img loading="lazy" class="far turned" src="img/fig-skeleton.webp" alt=""><img loading="lazy" class="turned" src="img/fig-orc.webp" alt=""><img loading="lazy" class="wide turned" src="img/fig-dragon.webp" alt="">
   </div>
   <p class="wrap count" data-t="b3"><b>341</b> monsters. <b>339</b> spells. Your turn.</p>
-  <p class="mid2"><a class="btn" href="play/?battle" data-t="b5">Fight now</a></p>
+  <p class="mid2"><a class="btn" href="play/?lang=en&amp;battle" data-t="b5">Fight now</a></p>
 </section>
 
 <section class="land" data-scene="land">
   <div class="hold">
     <div class="sheet">
-      <img loading="lazy" class="pencil" data-shot="land" width="1274" height="672" alt="">
-      <img loading="lazy" class="colour" data-shot="land" width="1274" height="672" alt="A painted map of a lakeside village; explored places are in colour, unexplored ones are pencil sketches" data-alt="a4">
+      <img loading="lazy" class="pencil" src="img/en-land.webp" width="1274" height="672" alt="">
+      <img loading="lazy" class="colour" src="img/en-land.webp" width="1274" height="672" alt="A painted map of a lakeside village; explored places are in colour, unexplored ones are pencil sketches" data-alt="a4">
     </div>
     <div class="landtext">
       <h2 data-t="w1">The world gains colour where you walk</h2>
@@ -135,7 +160,7 @@
 </section>
 
 <section class="camp">
-  <img loading="lazy" data-shot="camp" width="1500" height="542" alt="Three travellers around a campfire in the woods at night" data-alt="a5">
+  <img loading="lazy" src="img/en-camp.webp" width="1500" height="542" alt="Three travellers around a campfire in the woods at night" data-alt="a5">
   <canvas class="embers" data-from=".5,.62" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 data-t="c1">Close your eyes</h2>
@@ -170,19 +195,6 @@
   </div>
 </section>
 
-<section class="cast" id="scene">
-  <div class="wrap">
-    <h2 data-t="y4">Who are you tonight?</h2>
-    <p class="mid" data-t="y3">Choose a hero and walk into a complete tale: “The Seal of the Rose”. Free, right here, nothing to install.</p>
-    <div class="heroes">
-    <a class="lean" href="play/?hero=brann"><img loading="lazy" src="img/hero-brann.webp" width="420" height="420" alt=""><b>Brann</b><span data-t="hb">The dwarf with the dented shield</span></a>
-    <a class="lean" href="play/?hero=maeve"><img loading="lazy" src="img/hero-maeve.webp" width="420" height="420" alt=""><b>Maeve</b><span data-t="hm">The keeper of the hearth-fire</span></a>
-    <a class="lean" href="play/?hero=zarek"><img loading="lazy" src="img/hero-zarek.webp" width="420" height="420" alt=""><b>Zarek</b><span data-t="hz">The mage no academy would have</span></a>
-    <a class="lean" href="play/?hero=aldric"><img loading="lazy" src="img/hero-aldric.webp" width="420" height="420" alt=""><b>Aldric</b><span data-t="ha">The knight with silver scales</span></a>
-    </div>
-  </div>
-</section>
-
 <section class="full" id="full">
   <div class="wrap">
     <h2 data-t="r1">Like the demo? The full game goes much further.</h2>
@@ -203,11 +215,11 @@
   <div class="wrap">
     <h2 data-t="x1">And there is more in the chest</h2>
     <div class="bento">
-      <article class="lean journal"><h3 data-t="j1">“Who was that man again?”</h3><p data-t="j2">Your journal knows. It writes itself.</p><img loading="lazy" data-shot="people" width="1200" height="861" alt="The journal, open at the people you have met: portraits on the left, what is known about a knight on the right" data-alt="a14"></article>
-      <article class="lean phone"><h3 data-t="t4">From the desk to the sofa</h3><p data-t="t5">Start on the big screen, go on with your phone. In English or German.</p><img loading="lazy" data-shot="phone-story" width="540" height="1169" alt="The story on a phone" data-alt="a9"></article>
+      <article class="lean journal"><h3 data-t="j1">“Who was that man again?”</h3><p data-t="j2">Your journal knows. It writes itself.</p><img loading="lazy" src="img/en-people.webp" width="1200" height="861" alt="The journal, open at the people you have met: portraits on the left, what is known about a knight on the right" data-alt="a14"></article>
+      <article class="lean phone"><h3 data-t="t4">From the desk to the sofa</h3><p data-t="t5">Start on the big screen, go on with your phone. In English or German.</p><img loading="lazy" src="img/en-phone-story.webp" width="540" height="1169" alt="The story on a phone" data-alt="a9"></article>
       <article class="lean talk"><h3 data-t="t1">One link, and they are in</h3><p data-t="t2">Up to four of you. Whispers stay between two.</p>
         <div class="bubbles" aria-hidden="true"><q data-t="t6">Don’t trust the reeve.</q><q data-t="t7">I already sold her our horse.</q><q data-t="t8">We have a horse?</q></div></article>
-      <article class="lean loot"><h3 data-t="v1">239 magic items</h3><p data-t="v2">One backpack. Good luck.</p><img loading="lazy" data-shot="inv" width="1100" height="849" alt="The inventory: the hero as a painted figure between equipment slots, with the backpack beside" data-alt="a13"></article>
+      <article class="lean loot"><h3 data-t="v1">239 magic items</h3><p data-t="v2">One backpack. Good luck.</p><img loading="lazy" src="img/en-inv.webp" width="1100" height="849" alt="The inventory: the hero as a painted figure between equipment slots, with the backpack beside" data-alt="a13"></article>
       <article class="lean people"><h3 data-t="w3">People with a memory</h3><p data-t="w4">They know what you promised. Companions leave when you go too far.</p><div class="faces" aria-hidden="true"><div><img loading="lazy" src="img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-thief.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-thief.webp" width="320" height="320" alt=""></div></div></article>
     </div>
   </div>
@@ -231,6 +243,7 @@
 <section class="iron" id="questions">
   <div class="wrap faq">
     <h2 data-t="z1">Asked at the bar</h2>
+    <details><summary data-t="z12">When does the full game open?</summary><p data-t="z13">There is no date yet. Save your seat, and you will get an email as soon as it opens. The demo is ready to play today.</p></details>
     <details><summary data-t="z2">Do I have to know the rules?</summary><p data-t="z3">No. Say what you want to do. The game does the sums, tells you when to roll and explains every word on the page. If you know the rules by heart, they are all there.</p></details>
     <details><summary data-t="z4">Is the Dungeon Master really an AI?</summary><p data-t="z5">Yes. It tells the story, plays everyone you meet and gives them their voices, and the pictures are made by an AI as well. The dice and the rules are out of its reach. It cannot bend a roll, and it never decides for your hero.</p></details>
     <details><summary data-t="z6">What happens if we lose a fight?</summary><p data-t="z7">The story does not end there. Whoever survived wakes the next morning, battered and with less gold in the purse, and you play on.</p></details>
@@ -248,11 +261,11 @@
       <p data-t="i2">The tavern is still being swept. Leave your email address, and you will hear from us when the first tables open. For adults, 18 and over.</p>
       <form id="list" method="post">
         <label for="email" data-t="i3">Your email address</label>
-        <div class="line"><input id="email" name="EMAIL" type="email" autocomplete="email" required maxlength="254" placeholder="mara@example.com"><button class="btn" type="submit" data-t="n4">Register</button></div>
+        <div class="line"><input id="email" name="EMAIL" type="email" autocomplete="email" required maxlength="254" placeholder="mara@example.com"><button class="btn" type="submit" data-t="cta1">Save your seat</button></div>
         <input class="trap" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="locale" value="en">
         <p class="small" id="said" role="status" data-t="i4">You get one email to confirm the address, a short welcome, and one more when the doors open. Nothing else, and the address is used for nothing else.</p>
-        <p class="small"><a href="privacy.html" data-t="i5">What happens to your address</a></p>
+        <p class="small"><a href="privacy.html?lang=en" data-t="i5">What happens to your address</a></p>
       </form>
     </div>
   </div>
@@ -262,16 +275,10 @@
 <footer>
   <div class="wrap">
     <p class="brand"><img loading="lazy" src="img/mark.webp" width="34" height="34" alt="">Hearthforge</p>
-    <p><a href="credits.html" data-t="o2">Credits and licences</a> <a href="privacy.html" data-t="o1">Privacy and contact</a></p>
+    <p><a href="credits.html?lang=en" data-t="o2">Credits and licences</a> <a href="privacy.html?lang=en" data-t="o1">Privacy and contact</a></p>
     <p class="small"><span data-t="o3">This work includes material from the System Reference Document 5.1 and 5.2.1 by Wizards of the Coast LLC, licensed under</span> <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>. <span data-t="o4">Hearthforge is an independent project. It is not affiliated with, endorsed, sponsored or approved by Wizards of the Coast LLC.</span></p>
   </div>
 </footer>
-<dialog id="signin" aria-labelledby="signin-h">
-  <h2 id="signin-h" data-t="s1">The door is still closed</h2>
-  <p data-t="s2">There are no accounts yet. You will sign in here once the first tables are open. Until then the first tale is waiting, and you can save yourself a seat.</p>
-  <form method="dialog" class="go"><button class="btn" value="join" data-t="cta1">Save your seat</button><button class="btn quiet" value="" data-t="s3">Close</button></form>
-</dialog>
-<script src="de.js"></script>
 <script src="page.js"></script>
 <script src="fx.js"></script>
 </body>
