@@ -20,6 +20,23 @@ function fit(c, max = 2) {
   const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return [g, w, h];
 }
 
+// ---- the film: plays without sound while it can be seen; upright on a phone. Without this script it has the browser's own buttons.
+{
+  const film = $('#play20'), sound = $('#film-sound'), stop = $('#film-stop');
+  const tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+  if (tall) { film.poster = film.dataset.poster; film.src = film.dataset.tall; film.width = 720; film.height = 1280; }
+  let halted = calm || !!navigator.connection?.saveData;
+  const flip = (button, on) => { const [a, b] = button.children; a.hidden = on; b.hidden = !on; };
+  const play = () => film.play().catch(() => {});
+  const show = () => { flip(stop, film.paused); flip(sound, !film.muted); };
+  film.controls = false; film.loop = true; sound.parentElement.hidden = false; show();
+  for (const e of ['play', 'pause', 'volumechange']) film.addEventListener(e, show);
+  const toggle = () => { halted = !film.paused; if (halted) film.pause(); else play(); };
+  stop.addEventListener('click', toggle); film.addEventListener('click', toggle);
+  sound.addEventListener('click', () => { film.muted = !film.muted; if (!film.muted) { film.currentTime = 0; halted = false; play(); } });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) film.pause(); else if (!halted) play(); }, { threshold: .35 }).observe(film);
+}
+
 // ---- embers over the hearth and the campfire
 if (!calm) $$('canvas.embers').forEach((c) => {
   const n = innerWidth < 700 ? 34 : 70, [fx, fy] = (c.dataset.from || '.62,.62').split(',').map(Number), P = [];
@@ -246,6 +263,23 @@ if (mood) {
     if (!calm) line.animate([{ opacity: 0, transform: 'translateY(14px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }));
   set();
+}
+
+// ---- your own book: a dry line in print, and what the table hears
+const room = $('#room');
+if (room) {
+  const ROOMS = [
+    ['The air tastes of wet chalk. Behind the barrels something rattles, stops, and rattles again. It is trying very hard to be quiet. That is difficult with bare ribs.', 'Es riecht nach nassem Kalk. Hinter den Fässern klappert etwas, hält inne und klappert wieder. Da gibt sich jemand grosse Mühe, leise zu sein. Mit blossen Rippen ist das schwer.'],
+    ['“We are closed!” shouts the old man, though nobody has knocked. You ask him about the stairs. “Bears?” He beams. Then he stops beaming. “Not any more. Something ate them.”', '«Wir haben geschlossen!», ruft der Alte, obwohl niemand geklopft hat. Du fragst ihn nach der Treppe. «Suppe?» Er strahlt. Dann wird er ernst. «Da unten isst schon lange keiner mehr.»'],
+    ['The first plank holds. The second one is thinking about it. On the far side somebody has carved four names into the post, and crossed out three.', 'Das erste Brett hält. Das zweite überlegt noch. Drüben hat jemand vier Namen in den Pfosten geritzt und drei davon wieder durchgestrichen.'],
+  ];
+  const picks = $$('.page button');
+  const read = (at) => {
+    picks.forEach((b, i) => b.setAttribute('aria-pressed', String(i === at)));
+    room.replaceChildren(...say(ROOMS[at]).split(' ').flatMap((w, i) => { const b = document.createElement('span'); b.textContent = w; b.style.animationDelay = `${i * 45}ms`; return [b, ' ']; }));
+  };
+  picks.forEach((b, i) => b.addEventListener('click', () => read(i)));
+  read(0);
 }
 
 // ---- the narrator by the fire

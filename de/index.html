@@ -58,6 +58,15 @@
   </div>
 </section>
 
+<section class="film" id="film">
+  <div class="wrap">
+    <h2 data-t="film1">Eine halbe Minute am Spieltisch</h2>
+    <video id="play20" controls muted playsinline preload="none" width="1280" height="720" src="../video/de-wide.mp4" data-tall="../video/de-tall.mp4" poster="../img/de-film.webp" data-poster="../img/de-film-tall.webp" data-says="film2" aria-label="Szenen aus der Demo: Ein Brief wird geöffnet, der Würfel entscheidet, es kommt zum Kampf. Danach steigt ein Held eine Stufe auf, legt einen neuen Umhang an und feilscht in der Schmiede"></video>
+    <p class="filmgo" hidden><button class="btn quiet" type="button" id="film-sound"><span data-t="film3">Mit Ton ansehen</span><span data-t="film4" hidden>Ton aus</span></button><button class="btn quiet" type="button" id="film-stop"><span data-t="film5">Anhalten</span><span data-t="film6" hidden>Abspielen</span></button></p>
+    <p class="small"><span data-t="film7">Aufgenommen in der Demo.</span> <a href="../play/?lang=de&amp;hero=maeve" data-t="film8">Selbst spielen</a></p>
+  </div>
+</section>
+
 <section class="gate" id="features">
   <div class="wrap">
     <div class="gatetext">
@@ -185,7 +194,21 @@
     <div class="moods">
       <button type="button" value="heroic" aria-pressed="true" data-t="m2">Heldenhaft</button><button type="button" value="grim" aria-pressed="false" data-t="m3">Düster</button><button type="button" value="comic" aria-pressed="false" data-t="m4">Humorvoll</button><button type="button" value="cosy" aria-pressed="false" data-t="m5">Gemütlich</button><button type="button" value="strange" aria-pressed="false" data-t="m6">Geheimnisvoll</button>
     </div>
-    <p class="small" data-t="m7">Du bestimmst, wie düster es wird, wie lange ihr spielt und wie streng die Regeln sind. Bring eine eigene Idee mit oder ein Abenteuer, das du als PDF besitzt.</p>
+    <p class="small" data-t="m7">Du bestimmst, wie düster es wird, wie lange ihr spielt und wie streng die Regeln sind. Und wenn du schon eine Idee hast, bring sie mit.</p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="lede"><h2 data-t="bk1">Das Abenteuer aus deinem Regal</h2>
+    <p class="mid" data-t="bk2">Gib dein Buch der Spielleitung, als PDF oder Textdatei, und spiel endlich selbst mit. Tipp auf einen Raum.</p></div>
+    <div class="page">
+      <button type="button" value="0" aria-pressed="true"><b data-t="bk3">7. Weinkeller.</b> <span data-t="bk4">Feucht. Drei Skelette hinter den Fässern.</span></button>
+      <button type="button" value="1" aria-pressed="false"><b data-t="bk5">8. Kapelle.</b> <span data-t="bk6">Alter Priester, schwerhörig. Kennt den Weg nach unten.</span></button>
+      <button type="button" value="2" aria-pressed="false"><b data-t="bk7">9. Brücke.</b> <span data-t="bk8">Morsch. Trägt nur eine Person.</span></button>
+    </div>
+    <div class="aloud"><p id="room" aria-live="polite"></p></div>
+    <p class="small" data-t="bk9">Für Abenteuer, die dir gehören. Dein Buch steht in deinem eigenen Regal, und andere Spieler sehen es nicht. Das Einlesen kostet Cinders, und wie viele, erfährst du vorher. Diese drei Räume haben wir als Beispiel vorbereitet.</p>
   </div>
 </section>
 
@@ -211,9 +234,11 @@
     <div class="bento">
       <article class="lean journal"><h3 data-t="j1">«Wer war das noch mal?»</h3><p data-t="j2">Steht im Tagebuch. Das führt sich von selbst.</p><img loading="lazy" src="../img/de-people.webp" width="1200" height="861" alt="Das Tagebuch, aufgeschlagen bei den Personen: links die Porträts, rechts, was über einen Ritter bekannt ist" data-alt="a14"></article>
       <article class="lean phone"><h3 data-t="t4">Vom Schreibtisch aufs Sofa</h3><p data-t="t5">Fang am Computer an und spiel auf dem Handy weiter, auf Deutsch oder Englisch.</p><img loading="lazy" src="../img/de-phone-story.webp" width="540" height="1169" alt="Die Geschichte auf dem Handy" data-alt="a9"></article>
-      <article class="lean talk"><h3 data-t="t1">Ein Link, und alle sind dabei</h3><p data-t="t2">Ihr spielt bis zu viert, und geflüstert wird unter vier Augen.</p>
+      <article class="lean talk"><h3 data-t="t1">Ein Link, und alle sind dabei</h3><p data-t="t2">Ihr spielt bis zu viert, und wer später dazukommt, steigt mitten in der Geschichte ein. Geflüstert wird unter vier Augen.</p>
         <div class="bubbles" aria-hidden="true"><q data-t="t6">Trau der Vögtin nicht.</q><q data-t="t7">Zu spät, ich habe ihr gerade unser Pferd verkauft.</q><q data-t="t8">Wir haben ein Pferd?</q></div></article>
       <article class="lean loot"><h3 data-t="v1">239 magische Gegenstände</h3><p data-t="v2">Und ein einziger Rucksack. Viel Glück.</p><img loading="lazy" src="../img/de-inv.webp" width="1100" height="849" alt="Das Inventar: der Held als gemalte Figur zwischen den Ausrüstungsplätzen, daneben der Rucksack" data-alt="a13"></article>
+      <article class="lean self"><h3 data-t="e1">Dein Gesicht, in Öl gemalt</h3><p data-t="e2">Zwölf Klassen, neun Völker und ein Held, der nur dir gehört. Lad ein Bild hoch, und das Spiel malt ihn danach, bis hin zur Figur auf dem Spielfeld.</p><div aria-hidden="true"><img loading="lazy" src="../img/hero-maeve.webp" width="420" height="420" alt=""><img loading="lazy" src="../img/fig-maeve.webp" width="198" height="460" alt=""></div></article>
+      <article class="lean recap"><h3 data-t="e3">«Wo waren wir noch mal?»</h3><p data-t="e4">Nach einer Pause hilft dir die Geschichte auf die Sprünge.</p><blockquote><b data-t="e5">Was bisher geschah</b><span data-t="e6">Ihr habt der Vögtin euer Pferd verkauft. Seither reitet sie jeden Morgen damit an eurem Fenster vorbei. Sie winkt.</span></blockquote></article>
       <article class="lean people"><h3 data-t="w3">Hier vergisst dich niemand</h3><p data-t="w4">Versprochen ist versprochen, und die Leute merken sich das. Wer es zu weit treibt, zieht bald ohne Gefährten weiter.</p><div class="faces" aria-hidden="true"><div><img loading="lazy" src="../img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-thief.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="../img/face-thief.webp" width="320" height="320" alt=""></div></div></article>
     </div>
   </div>

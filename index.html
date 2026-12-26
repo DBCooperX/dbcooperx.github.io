@@ -64,6 +64,15 @@
   </div>
 </section>
 
+<section class="film" id="film">
+  <div class="wrap">
+    <h2 data-t="film1">Half a minute at the table</h2>
+    <video id="play20" controls muted playsinline preload="none" width="1280" height="720" src="video/en-wide.mp4" data-tall="video/en-tall.mp4" poster="img/en-film.webp" data-poster="img/en-film-tall.webp" data-says="film2" aria-label="Scenes from the demo: a letter is opened, a die decides, a fight breaks out, a hero levels up, puts on a new cloak and haggles with the smith"></video>
+    <p class="filmgo" hidden><button class="btn quiet" type="button" id="film-sound"><span data-t="film3">Watch with sound</span><span data-t="film4" hidden>Sound off</span></button><button class="btn quiet" type="button" id="film-stop"><span data-t="film5">Pause</span><span data-t="film6" hidden>Play</span></button></p>
+    <p class="small"><span data-t="film7">Filmed in the demo.</span> <a href="play/?lang=en&amp;hero=maeve" data-t="film8">Play it yourself</a></p>
+  </div>
+</section>
+
 <section class="gate" id="features">
   <div class="wrap">
     <div class="gatetext">
@@ -191,7 +200,21 @@
     <div class="moods">
       <button type="button" value="heroic" aria-pressed="true" data-t="m2">Heroic</button><button type="button" value="grim" aria-pressed="false" data-t="m3">Grim</button><button type="button" value="comic" aria-pressed="false" data-t="m4">Comic</button><button type="button" value="cosy" aria-pressed="false" data-t="m5">Cosy</button><button type="button" value="strange" aria-pressed="false" data-t="m6">Mysterious</button>
     </div>
-    <p class="small" data-t="m7">You set the mood, the length and how strict the rules are. Bring an idea of your own, or an adventure you own as a PDF.</p>
+    <p class="small" data-t="m7">You set the mood, the length and how strict the rules are. Or bring an idea of your own.</p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="lede"><h2 data-t="bk1">That adventure on your shelf</h2>
+    <p class="mid" data-t="bk2">Hand your book to the Dungeon Master, as a PDF or a text file, and be a player for once. Tap a room.</p></div>
+    <div class="page">
+      <button type="button" value="0" aria-pressed="true"><b data-t="bk3">7. Wine cellar.</b> <span data-t="bk4">Damp. Three skeletons behind the barrels.</span></button>
+      <button type="button" value="1" aria-pressed="false"><b data-t="bk5">8. Chapel.</b> <span data-t="bk6">Old priest, hard of hearing. Knows the way down.</span></button>
+      <button type="button" value="2" aria-pressed="false"><b data-t="bk7">9. Bridge.</b> <span data-t="bk8">Rotten. Holds one person at a time.</span></button>
+    </div>
+    <div class="aloud"><p id="room" aria-live="polite"></p></div>
+    <p class="small" data-t="bk9">For adventures you own. Your book goes on your own shelf, out of other players’ sight. Reading it takes Cinders, and you see how many beforehand. These three rooms are examples, written in advance.</p>
   </div>
 </section>
 
@@ -217,9 +240,11 @@
     <div class="bento">
       <article class="lean journal"><h3 data-t="j1">“Who was that man again?”</h3><p data-t="j2">Your journal knows. It writes itself.</p><img loading="lazy" src="img/en-people.webp" width="1200" height="861" alt="The journal, open at the people you have met: portraits on the left, what is known about a knight on the right" data-alt="a14"></article>
       <article class="lean phone"><h3 data-t="t4">From the desk to the sofa</h3><p data-t="t5">Start on the big screen, go on with your phone. In English or German.</p><img loading="lazy" src="img/en-phone-story.webp" width="540" height="1169" alt="The story on a phone" data-alt="a9"></article>
-      <article class="lean talk"><h3 data-t="t1">One link, and they are in</h3><p data-t="t2">Up to four of you. Whispers stay between two.</p>
+      <article class="lean talk"><h3 data-t="t1">One link, and they are in</h3><p data-t="t2">Up to four of you, even halfway through the story. Whispers stay between two.</p>
         <div class="bubbles" aria-hidden="true"><q data-t="t6">Don’t trust the reeve.</q><q data-t="t7">I already sold her our horse.</q><q data-t="t8">We have a horse?</q></div></article>
       <article class="lean loot"><h3 data-t="v1">239 magic items</h3><p data-t="v2">One backpack. Good luck.</p><img loading="lazy" src="img/en-inv.webp" width="1100" height="849" alt="The inventory: the hero as a painted figure between equipment slots, with the backpack beside" data-alt="a13"></article>
+      <article class="lean self"><h3 data-t="e1">Your face, in oils</h3><p data-t="e2">Twelve classes, nine species. Add a picture, and the game paints your hero after it, down to the figure on the board.</p><div aria-hidden="true"><img loading="lazy" src="img/hero-maeve.webp" width="420" height="420" alt=""><img loading="lazy" src="img/fig-maeve.webp" width="198" height="460" alt=""></div></article>
+      <article class="lean recap"><h3 data-t="e3">“Where were we?”</h3><p data-t="e4">After a break, the story catches you up.</p><blockquote><b data-t="e5">Previously</b><span data-t="e6">You sold the reeve your horse. She has ridden it past your window every morning since. She waves.</span></blockquote></article>
       <article class="lean people"><h3 data-t="w3">People with a memory</h3><p data-t="w4">They know what you promised. Companions leave when you go too far.</p><div class="faces" aria-hidden="true"><div><img loading="lazy" src="img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-thief.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-thief.webp" width="320" height="320" alt=""></div></div></article>
     </div>
   </div>
