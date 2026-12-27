@@ -60,44 +60,22 @@
     <h1 data-t="h1">Pull up a chair. The dice are warm.</h1>
     <p data-t="lead">A fantasy roleplaying game for one to four players, with an AI Dungeon Master who never tires. In your browser.</p>
     <p class="go"><a class="btn" href="play/?lang=en" data-t="cta2">Play the demo, free</a><a class="btn quiet" href="#join" data-t="cta1">Save your seat</a></p>
-    <p class="soon" data-t="h0">The demo is ready. The full game is still in the making: save your seat, and we will tell you when it opens.</p>
+    <p class="soon" data-t="h0">The demo is ready. Save your seat, and we will tell you when the full game opens.</p>
   </div>
 </section>
 
 <section class="film" id="film">
   <div class="wrap">
     <h2 data-t="film1">Half a minute at the table</h2>
-    <video id="play20" controls muted playsinline preload="none" width="1280" height="720" src="video/en-wide.mp4" data-tall="video/en-tall.mp4" poster="img/en-film.webp" data-poster="img/en-film-tall.webp" data-says="film2" aria-label="Scenes from the demo: a letter is opened, a die decides, a fight breaks out, a hero levels up, puts on a new cloak and haggles with the smith"></video>
+    <video id="play20" controls muted playsinline preload="none" width="1280" height="720" src="video/en-wide.mp4" data-tall="video/en-tall.mp4" poster="img/en-film.webp" data-poster="img/en-film-tall.webp" data-says="film2" aria-label="Scenes from the game: a black letter arrives, a die decides, a fight breaks out, a hero levels up, swaps sword and shield for a bow and haggles with the smith"></video>
     <p class="filmgo" hidden><button class="btn quiet" type="button" id="film-sound"><span data-t="film3">Watch with sound</span><span data-t="film4" hidden>Sound off</span></button><button class="btn quiet" type="button" id="film-stop"><span data-t="film5">Pause</span><span data-t="film6" hidden>Play</span></button></p>
-    <p class="small"><span data-t="film7">Filmed in the demo.</span> <a href="play/?lang=en&amp;hero=maeve" data-t="film8">Play it yourself</a></p>
-  </div>
-</section>
-
-<section class="gate" id="features">
-  <div class="wrap">
-    <div class="gatetext">
-      <h2 data-t="g1">Say anything. Then roll.</h2>
-      <p class="setting" data-t="g2">Midnight, rain, a locked gate. The guard holds his lantern up to your face, then to the wanted poster on the wall. It is a good likeness.</p>
-      <div class="ways">
-        <button type="button" aria-pressed="false" data-t="g3">Say the nose is all wrong</button>
-        <button type="button" aria-pressed="false" data-t="g4">Offer him half the reward</button>
-        <button type="button" aria-pressed="false" data-t="g5">Run for the wall</button>
-      </div>
-      <p class="free" aria-hidden="true"><span data-t="g6">or whatever comes to mind</span><i></i></p>
-    </div>
-    <div class="gatedie">
-      <canvas id="die" role="img" aria-label="d20"></canvas>
-      <p id="sum" data-t="g7">Pick one, or tap the die</p>
-      <p id="told" role="status"></p>
-      <p class="small" id="how"></p>
-    </div>
   </div>
 </section>
 
 <section class="cast" id="scene">
   <div class="wrap">
     <h2 data-t="y4">Who are you tonight?</h2>
-    <p class="mid" data-t="y3">Pick a hero, and “The Seal of the Rose” begins: a complete tale of about half an hour. Free, right here, nothing to install.</p>
+    <p class="mid" data-t="y3">Pick a hero, and “The Letter” begins: a winter night, a lonely inn, about five minutes. Free, with nothing to install.</p>
     <div class="heroes">
     <a class="lean" href="play/?lang=en&amp;hero=brann"><img loading="lazy" src="img/hero-brann.webp" width="420" height="420" alt=""><b>Brann</b><span data-t="hb">The dwarf with the dented shield</span></a>
     <a class="lean" href="play/?lang=en&amp;hero=maeve"><img loading="lazy" src="img/hero-maeve.webp" width="420" height="420" alt=""><b>Maeve</b><span data-t="hm">The keeper of the hearth-fire</span></a>
@@ -107,52 +85,22 @@
   </div>
 </section>
 
-<section class="ask" id="ask">
+<section class="plays" id="features">
   <div class="wrap">
-    <h2 data-t="q1">Do something nobody planned for</h2>
-    <p class="mid" data-t="q2">You write or say what you do, in your own words. The Dungeon Master takes it from there.</p>
-    <div class="table">
-      <p class="mine"><span id="mine"></span></p>
-      <p id="answer" aria-live="polite"></p>
-      <div class="typing" aria-hidden="true"><span id="typing"></span><i></i></div>
-    </div>
-    <p class="after"><button class="btn quiet" type="button" id="another" data-t="q3">Try another idea</button><span class="small" data-t="q4">Examples, written in advance</span></p>
+    <h2 data-t="g1">This is how it plays</h2>
+    <article>
+      <div class="clip"><video controls muted loop playsinline preload="none" width="960" height="720" src="video/en-say-wide.mp4" data-tall="video/en-say-tall.mp4" poster="img/en-say-wide.webp" data-poster="img/en-say-tall.webp" data-says="a1" aria-label="A player types an idea, the die rolls, and the story goes on"></video></div>
+      <div><h3 data-t="g2">Say what you do</h3><p data-t="g3">Type it or say it out loud, in your own words. When it gets risky, the die decides.</p></div>
+    </article>
+    <article>
+      <div class="clip"><video controls muted loop playsinline preload="none" width="960" height="720" src="video/en-fight-wide.mp4" data-tall="video/en-fight-tall.mp4" poster="img/en-fight-wide.webp" data-poster="img/en-fight-tall.webp" data-says="a2" aria-label="A fight in the forest: a bolt of fire hits, an orc strikes back, a 20 is rolled"></video></div>
+      <div><h3 data-t="b1">Then someone draws a sword</h3><p data-t="b2">341 monsters, 339 spells, and the rules of the fifth edition. The dragon has to follow them too.</p><p><a class="btn quiet" href="play/?lang=en&amp;battle" data-t="b5">Fight now</a></p></div>
+    </article>
+    <article>
+      <div class="clip"><video controls muted loop playsinline preload="none" width="960" height="720" src="video/en-grow-wide.mp4" data-tall="video/en-grow-tall.mp4" poster="img/en-grow-wide.webp" data-poster="img/en-grow-tall.webp" data-says="a3" aria-label="A hero reaches the next level, swaps sword and shield for a bow and haggles with the smith"></video></div>
+      <div><h3 data-t="v1">Become a legend</h3><p data-t="v2">New spells, better gear, a smith you can haggle with. Your hero can go all the way to level 20.</p></div>
+    </article>
   </div>
-</section>
-
-<section class="yardpart">
-  <div class="yard">
-    <img loading="lazy" class="dark" src="img/en-yard.webp" width="1600" height="796" alt="">
-    <img loading="lazy" class="lit" src="img/en-yard.webp" width="1600" height="796" alt="A fight in the rain behind a tavern: lantern light on wet cobbles, half-timbered houses around the yard" data-alt="a12">
-    <div class="eyes" aria-hidden="true"><i style="left:61%;top:34%"></i><i style="left:83%;top:52%"></i><i style="left:72%;top:74%"></i></div>
-    <canvas class="rain" aria-hidden="true"></canvas>
-  </div>
-  <div class="wrap under">
-    <h2 data-t="d1">Something is moving back there</h2>
-    <p data-t="d2">You carry the lantern. What its light does not reach, nobody sees.</p>
-  </div>
-</section>
-
-<section class="battle" data-scene="battle">
-  <div class="hold">
-    <picture>
-      <source media="(max-width:700px)" srcset="img/en-phone-battle.webp">
-      <img loading="lazy" src="img/en-board.webp" width="1450" height="796" alt="A battle in the ruins: four heroes face a white dragon" data-alt="a3">
-    </picture>
-    <div class="beats wrap">
-      <h2 class="beat on" data-t="b1">Then someone draws a sword</h2>
-      <p class="beat" data-t="b2"><b>Every fight, its own ground.</b> Painted boards with standing walls, torchlight and cover.</p>
-      <p class="beat" data-t="b4"><b>Dice nobody can bribe.</b> Fifth edition rules decide, for you and for the dragon alike.</p>
-    </div>
-  </div>
-</section>
-
-<section class="foes">
-  <div class="wrap parade" aria-hidden="true">
-    <img loading="lazy" class="turned" src="img/fig-aldric.webp" alt=""><img loading="lazy" src="img/fig-maeve.webp" alt=""><img loading="lazy" class="turned" src="img/fig-brann.webp" alt=""><img loading="lazy" src="img/fig-zarek.webp" alt=""><img loading="lazy" class="far turned" src="img/fig-gnoll.webp" alt=""><img loading="lazy" class="far turned" src="img/fig-skeleton.webp" alt=""><img loading="lazy" class="turned" src="img/fig-orc.webp" alt=""><img loading="lazy" class="wide turned" src="img/fig-dragon.webp" alt="">
-  </div>
-  <p class="wrap count" data-t="b3"><b>341</b> monsters. <b>339</b> spells. Your turn.</p>
-  <p class="mid2"><a class="btn" href="play/?lang=en&amp;battle" data-t="b5">Fight now</a></p>
 </section>
 
 <section class="land" data-scene="land">
@@ -163,7 +111,7 @@
     </div>
     <div class="landtext">
       <h2 data-t="w1">The world gains colour where you walk</h2>
-      <p data-t="w2">Coasts, fens, highlands, forests. Weather that turns, rumours that travel, and jobs with a catch.</p>
+      <p data-t="w2">Coasts, fens, highlands, forests. The weather turns, rumours travel, and some jobs have a catch.</p>
     </div>
   </div>
 </section>
@@ -178,74 +126,17 @@
   </div>
 </section>
 
-<section class="paper threads" id="guard">
-  <div class="wrap">
-    <h2 data-t="f1">The guard has not forgotten you</h2>
-    <p class="mid" id="unmet" data-t="f0">You have not met him yet. <a href="#features">Roll at the gate</a>, and this becomes your story.</p>
-    <p class="mid" id="met" hidden data-t="f7">This is what became of your roll at the gate.</p>
-    <ol class="days">
-      <li><canvas id="kept" width="1000" height="671" aria-hidden="true"></canvas><b data-t="f3">Day 1</b><p data-day="0" data-t="f8">You offered the guard half the reward on your own head, and he shook on it.</p></li>
-      <li><div class="sketch" data-wait="500"><img loading="lazy" src="img/sketch-letter.webp" width="1000" height="671" alt="Charcoal sketch: an elf reads a letter in a tavern while a gloved figure knocks at the window" data-alt="a6"></div><b data-t="f4">Day 4</b><p data-day="1" data-t="f9">He writes that the money is already gone. But he has an idea, and he is knocking at the window with it.</p></li>
-      <li><div class="sketch" data-wait="1000"><img loading="lazy" src="img/sketch-castle.webp" width="1000" height="671" alt="Charcoal sketch: an elf watches guests arrive at a castle in the forest" data-alt="a7"></div><b data-t="f5">Day 9</b><p data-day="2" data-t="f10">The idea is a castle full of rich guests. He walks in at the front, as a count. You carry his bags.</p></li>
-    </ol>
-    <p class="mid" data-t="f2">At your table, people remember what you did, and a villain follows a plan of their own. The game draws the great moments, and in the end they become a book for you to keep.</p>
-  </div>
-</section>
-
-<section class="mood" data-mood="heroic">
-  <img loading="lazy" src="img/tavern.webp" width="1920" height="1072" alt="">
-  <div class="wrap">
-    <h2 data-t="m1">One door, five tales</h2>
-    <p id="opening" aria-live="polite"></p>
-    <div class="moods">
-      <button type="button" value="heroic" aria-pressed="true" data-t="m2">Heroic</button><button type="button" value="grim" aria-pressed="false" data-t="m3">Grim</button><button type="button" value="comic" aria-pressed="false" data-t="m4">Comic</button><button type="button" value="cosy" aria-pressed="false" data-t="m5">Cosy</button><button type="button" value="strange" aria-pressed="false" data-t="m6">Mysterious</button>
-    </div>
-    <p class="small" data-t="m7">You set the mood, the length and how strict the rules are. Or bring an idea of your own.</p>
-  </div>
-</section>
-
-<section class="book" id="book">
-  <div class="wrap">
-    <div class="lede"><h2 data-t="bk1">That adventure on your shelf</h2>
-    <p class="mid" data-t="bk2">Hand your book to the Dungeon Master, as a PDF or a text file, and be a player for once. Tap a room.</p></div>
-    <div class="page">
-      <button type="button" value="0" aria-pressed="true"><b data-t="bk3">7. Wine cellar.</b> <span data-t="bk4">Damp. Three skeletons behind the barrels.</span></button>
-      <button type="button" value="1" aria-pressed="false"><b data-t="bk5">8. Chapel.</b> <span data-t="bk6">Old priest, hard of hearing. Knows the way down.</span></button>
-      <button type="button" value="2" aria-pressed="false"><b data-t="bk7">9. Bridge.</b> <span data-t="bk8">Rotten. Holds one person at a time.</span></button>
-    </div>
-    <div class="aloud"><p id="room" aria-live="polite"></p></div>
-    <p class="small" data-t="bk9">For adventures you own. Your book goes on your own shelf, out of other players’ sight. Reading it takes Cinders, and you see how many beforehand. These three rooms are examples, written in advance.</p>
-  </div>
-</section>
-
 <section class="full" id="full">
   <div class="wrap">
-    <h2 data-t="r1">Like the demo? The full game goes much further.</h2>
-    <div class="versus"><p data-t="r2">The demo</p><p data-t="r3">The full game</p></div>
-    <ul class="steps">
-      <li><span data-t="r1a">One story, written in advance</span><b data-t="r1b">A new story every time</b></li>
-      <li><span data-t="r2a">Set choices, and a few words it knows</span><b data-t="r2b">Whatever you think of</b></li>
-      <li><span data-t="r3a">Four heroes to pick from</span><b data-t="r3b">Your own hero, up to level 20</b></li>
-      <li><span data-t="r4a">You play alone</span><b data-t="r4b">Up to four at one table</b></li>
-      <li><span data-t="r5a">About half an hour</span><b data-t="r5b">Campaigns over many evenings</b></li>
-    </ul>
-    <p class="mid" data-t="r4">The full game runs on Cinders, and every new table starts with 100 for free. Save your seat, and you will hear when the tables open.</p>
-    <p class="go"><a class="btn" href="#join" data-t="cta1">Save your seat</a><a class="btn quiet" href="#plans" data-t="r5">What Cinders cost</a></p>
-  </div>
-</section>
-
-<section class="chestpart">
-  <div class="wrap">
-    <h2 data-t="x1">And there is more in the chest</h2>
-    <div class="bento">
-      <article class="lean journal"><h3 data-t="j1">“Who was that man again?”</h3><p data-t="j2">Your journal knows. It writes itself.</p><img loading="lazy" src="img/en-people.webp" width="1200" height="861" alt="The journal, open at the people you have met: portraits on the left, what is known about a knight on the right" data-alt="a14"></article>
-      <article class="lean phone"><h3 data-t="t4">From the desk to the sofa</h3><p data-t="t5">Start on the big screen, go on with your phone. In English or German.</p><img loading="lazy" src="img/en-phone-story.webp" width="540" height="1169" alt="The story on a phone" data-alt="a9"></article>
-      <article class="lean talk"><h3 data-t="t1">One link, and they are in</h3><p data-t="t2">Up to four of you, even halfway through the story. Whispers stay between two.</p>
-        <div class="bubbles" aria-hidden="true"><q data-t="t6">Don’t trust the reeve.</q><q data-t="t7">I already sold her our horse.</q><q data-t="t8">We have a horse?</q></div></article>
-      <article class="lean loot"><h3 data-t="v1">239 magic items</h3><p data-t="v2">One backpack. Good luck.</p><img loading="lazy" src="img/en-inv.webp" width="1100" height="849" alt="The inventory: the hero as a painted figure between equipment slots, with the backpack beside" data-alt="a13"></article>
-      <article class="lean self"><h3 data-t="e1">Your face, in oils</h3><p data-t="e2">Twelve classes, nine species. Add a picture, and the game paints your hero after it, down to the figure on the board.</p><div aria-hidden="true"><img loading="lazy" src="img/hero-maeve.webp" width="420" height="420" alt=""><img loading="lazy" src="img/fig-maeve.webp" width="198" height="460" alt=""></div></article>
-      <article class="lean recap"><h3 data-t="e3">“Where were we?”</h3><p data-t="e4">After a break, the story catches you up.</p><blockquote><b data-t="e5">Previously</b><span data-t="e6">You sold the reeve your horse. She has ridden it past your window every morning since. She waves.</span></blockquote></article>
-      <article class="lean people"><h3 data-t="w3">People with a memory</h3><p data-t="w4">They know what you promised. Companions leave when you go too far.</p><div class="faces" aria-hidden="true"><div><img loading="lazy" src="img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-thief.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-captain.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-merchant.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-raven.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-hilde.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-rider.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-kobold.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-corvin.webp" width="320" height="320" alt=""><img loading="lazy" src="img/face-thief.webp" width="320" height="320" alt=""></div></div></article>
+    <h2 data-t="r1">The demo is only the beginning</h2>
+    <p class="mid" data-t="r2">In the full game the story belongs to you, and it comes out differently every time.</p>
+    <div class="cards">
+      <article class="lean self"><div class="pic"><img loading="lazy" src="img/hero-maeve.webp" width="420" height="420" alt=""><img loading="lazy" src="img/fig-maeve.webp" width="228" height="460" alt=""></div><h3 data-t="e1">Your own hero</h3><p data-t="e2">Twelve classes, nine species. Add a picture, and your hero is painted after it.</p></article>
+      <article class="lean friends"><div class="pic"><img loading="lazy" src="img/fig-brann.webp" alt=""><img loading="lazy" src="img/fig-zarek.webp" alt=""><img loading="lazy" src="img/fig-maeve.webp" alt=""><img loading="lazy" src="img/fig-aldric.webp" alt=""></div><h3 data-t="t1">One link, and they are in</h3><p data-t="t2">Up to four of you at one table. Latecomers join in the middle of the story.</p></article>
+      <article class="lean"><div class="pic"><img loading="lazy" src="img/sketch-wolves.webp" width="1000" height="671" alt=""></div><h3 data-t="m1">Never the same story twice</h3><p data-t="m2">Heroic, grim, funny or cosy, for one evening or for many. You choose.</p></article>
+      <article class="lean"><div class="pic"><img loading="lazy" src="img/en-people.webp" width="1200" height="861" alt="The journal, open at the people you have met: portraits on the left, what is known about a knight on the right" data-alt="a14"></div><h3 data-t="j1">A journal that writes itself</h3><p data-t="j2">It remembers every name and every promise. In the end it becomes a book to keep.</p></article>
+      <article class="lean"><div class="pic"><img loading="lazy" src="img/sketch-castle.webp" width="1000" height="671" alt=""></div><h3 data-t="bk1">The adventure on your shelf</h3><p data-t="bk2">Do you own an adventure as a PDF? The Dungeon Master runs it, and you finally get to play.</p></article>
+      <article class="lean phone"><div class="pic"><img loading="lazy" src="img/en-phone-story.webp" width="540" height="1169" alt="The story on a phone" data-alt="a9"></div><h3 data-t="t4">From the desk to the sofa</h3><p data-t="t5">Start on the big screen and go on with your phone. In English or German.</p></article>
     </div>
   </div>
 </section>
@@ -253,27 +144,36 @@
 <section class="price" id="plans">
   <canvas class="embers" data-from=".5,.95" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h2 data-t="k1">Every tale needs a fire</h2>
-    <p class="mid" data-t="k2">Cinders keep it burning. Every answer uses about five or six, voice and pictures included. No subscription, and your friends play for free.</p>
+    <h2 data-t="k1">What does an evening cost?</h2>
+    <p class="mid" data-t="k2">You play with Cinders. Every answer from the Dungeon Master uses about five or six, voice and pictures included. There is no subscription.</p>
+    <div class="share">
+      <p id="share-ask" data-t="s1">How many of you are at the table?</p>
+      <div class="moods" role="group" aria-labelledby="share-ask"><button type="button" value="1" aria-pressed="false">1</button><button type="button" value="2" aria-pressed="false">2</button><button type="button" value="3" aria-pressed="false">3</button><button type="button" value="4" aria-pressed="true">4</button></div>
+      <p class="each" aria-live="polite"><span data-t="s1a">about</span> <b id="each">$2.75</b> <span data-t="s2">each, for a long evening of about 100 answers</span></p>
+      <p data-t="s3">Only whoever opens the table pays. Friends play free.</p>
+    </div>
     <div class="packs">
       <article class="lean"><p class="many">100</p><h3 data-t="p1">To begin with</h3><p class="cost" data-t="p2">Free</p><p data-t="p3">About 18 answers for every new table</p></article>
       <article class="lean"><p class="many">500</p><h3 data-t="p5">A handful</h3><p class="cost">$10</p><p data-t="p7">About 90 answers, nearly one long evening</p></article>
       <article class="lean big"><p class="many" data-t="p9">1,300</p><h3 data-t="p10">A full basket</h3><p class="cost">$25</p><p data-t="p11">About 235 answers, a little over two long evenings</p></article>
     </div>
     <p class="go"><a class="btn" href="#join" data-t="cta1">Save your seat</a></p>
-    <p class="small mid" data-t="k3">The tables are not open yet, and nothing is charged today. Prices are planned, include VAT and may still change. Whoever opens the table brings the Cinders, and everyone sees how many are left. Bought Cinders do not expire, and unused ones can be returned within 14 days. The Dungeon Master, the pictures and the voice are made by an AI. For adults, 18 and over.</p>
+    <p class="small mid" data-t="k3">These are planned prices, VAT included. There is nothing to buy yet. Bought Cinders do not expire, and unused ones can be returned within 14 days.</p>
   </div>
 </section>
 
 <section class="iron" id="questions">
   <div class="wrap faq">
     <h2 data-t="z1">Asked at the bar</h2>
-    <details><summary data-t="z12">When does the full game open?</summary><p data-t="z13">There is no date yet. Save your seat, and you will get an email as soon as it opens. The demo is ready to play today.</p></details>
+    <details><summary data-t="z12">When does the full game open?</summary><p data-t="z13">There is no date yet. Save your seat, and you will get an email as soon as it opens.</p></details>
     <details><summary data-t="z2">Do I have to know the rules?</summary><p data-t="z3">No. Say what you want to do. The game does the sums, tells you when to roll and explains every word on the page. If you know the rules by heart, they are all there.</p></details>
     <details><summary data-t="z4">Is the Dungeon Master really an AI?</summary><p data-t="z5">Yes. It tells the story, plays everyone you meet and gives them their voices, and the pictures are made by an AI as well. The dice and the rules are out of its reach. It cannot bend a roll, and it never decides for your hero.</p></details>
     <details><summary data-t="z6">What happens if we lose a fight?</summary><p data-t="z7">That depends on how strict your table is. If anyone survives, the story goes on the next morning, battered and with less gold in the purse. On the hardest setting enemies show no mercy, and if nobody survives, the adventure ends there.</p></details>
     <details><summary data-t="z8">Do we have to finish in one evening?</summary><p data-t="z9">No. Close the window whenever you like, even in the middle of a fight. Your table waits exactly as you left it.</p></details>
-    <details><summary data-t="z10">What do we need?</summary><p data-t="z11">A browser on a computer, a tablet or a phone, and somebody who says “just one more scene”. There is nothing to install.</p></details>
+    <details><summary data-t="z14">So it is a chatbot in a cloak?</summary><p data-t="z15">No. A chatbot likes to agree with you, and soon loses track of what is in your backpack. Here the game itself keeps the books on wounds, gold, items and the map, and the dice follow fixed rules. You can still talk to anyone you like.</p></details>
+    <details><summary data-t="z16">What happens when the Cinders run out?</summary><p data-t="z17">The story waits, and nothing is lost. Whoever opened the table adds more, or somebody else at the table takes over.</p></details>
+    <details><summary data-t="z18">Who can see our table?</summary><p data-t="z19">Only you and the people you invite. Other players see neither the table nor its story. The AI does read what you write in the story, because otherwise it could not answer.</p></details>
+    <details><summary data-t="z22">Can I bring my own adventure?</summary><p data-t="z23">Yes, if you own it, as a PDF or a text file. It stays on your own shelf, where no other player can see it. Reading it uses Cinders, and you see how many beforehand.</p></details>
   </div>
 </section>
 
@@ -283,7 +183,7 @@
   <div class="wrap join">
     <div>
       <h2 data-t="i1">Save yourself a seat</h2>
-      <p data-t="i2">The tavern is still being swept. Leave your email address, and you will hear from us when the first tables open. For adults, 18 and over.</p>
+      <p data-t="i2">Leave your email address, and you will hear from us when the first tables open. For adults, 18 and over.</p>
       <form id="list" method="post">
         <label for="email" data-t="i3">Your email address</label>
         <div class="line"><input id="email" name="EMAIL" type="email" autocomplete="email" required maxlength="254" placeholder="mara@example.com"><button class="btn" type="submit" data-t="cta1">Save your seat</button></div>
@@ -292,6 +192,7 @@
         <p class="small" id="said" role="status" data-t="i4">You get one email to confirm the address, a short welcome, and one more when the doors open. Nothing else, and the address is used for nothing else.</p>
         <p class="small"><a href="privacy.html?lang=en" data-t="i5">What happens to your address</a></p>
       </form>
+      <p class="talk"><span data-t="i6">Questions or ideas?</span> <a href="https://discord.gg/4c52JCzFF5" rel="noopener" data-t="i7">Join us on Discord</a></p>
     </div>
   </div>
 </section>
@@ -300,7 +201,7 @@
 <footer>
   <div class="wrap">
     <p class="brand"><img loading="lazy" src="img/mark.webp" width="34" height="34" alt="">Hearthforge</p>
-    <p><a href="credits.html?lang=en" data-t="o2">Credits and licences</a> <a href="privacy.html?lang=en" data-t="o1">Privacy and contact</a></p>
+    <p><a href="https://discord.gg/4c52JCzFF5" rel="noopener">Discord</a> <a href="credits.html?lang=en" data-t="o2">Credits and licences</a> <a href="privacy.html?lang=en" data-t="o1">Privacy and contact</a></p>
     <p class="small"><span data-t="o3">This work includes material from the System Reference Document 5.1 and 5.2.1 by Wizards of the Coast LLC, licensed under</span> <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>. <span data-t="o4">Hearthforge is an independent project. It is not affiliated with, endorsed, sponsored or approved by Wizards of the Coast LLC.</span></p>
   </div>
 </footer>
