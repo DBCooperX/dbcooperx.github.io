@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hearthforge: das Fantasy-Rollenspiel mit KI als Spielleitung</title>
-<meta name="description" content="Ein Fantasy-Rollenspiel für dich allein oder mit bis zu drei Freunden. Die Spielleitung übernimmt eine KI. Direkt im Browser, mit einer Demo zum Ausprobieren.">
+<meta name="description" content="Ein Fantasy-Rollenspiel für dich allein oder mit bis zu drei Freunden. Die Spielleitung übernimmt eine KI. Direkt im Browser, ohne etwas zu installieren.">
 <meta name="theme-color" content="#120e0b">
 <link rel="canonical" href="https://hearthforge.gg/de/">
 <link rel="alternate" hreflang="en" href="https://hearthforge.gg/">
@@ -25,11 +25,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<a class="skip" href="#scene" data-t="skip">Direkt zum Spielen</a>
+<a class="skip" href="#film" data-t="skip">Direkt zum Film</a>
 <header class="bar">
   <a class="brand" href="#top"><img src="../img/mark.webp" width="34" height="34" alt="">Hearthforge</a>
   <nav aria-label="Sections">
-    <a class="btn" href="#scene" data-t="n1">Spielen</a>
+    <a href="#film" data-t="n1">Der Film</a>
     <a href="#features" data-t="n2">Das Spiel</a>
     <a href="#plans" data-t="n3">Preise</a>
     <a href="#questions" data-t="n6">Fragen</a>
@@ -53,47 +53,99 @@
     <img class="logo" src="../img/logo.webp" width="620" height="452" alt="Hearthforge">
     <h1 data-t="h1">Setz dich ans Feuer. Die Würfel liegen bereit.</h1>
     <p data-t="lead">Ein Fantasy-Rollenspiel für dich allein oder mit bis zu drei Freunden, direkt im Browser. Die Spielleitung übernimmt eine KI, und die hat immer Zeit.</p>
-    <p class="go"><a class="btn" href="../play/?lang=de" data-t="cta2">Demo gratis spielen</a><a class="btn quiet" href="#join" data-t="cta1">Platz sichern</a></p>
-    <p class="soon" data-t="h0">Die Demo ist schon da. Sichere dir einen Platz, und wir sagen dir Bescheid, sobald die Vollversion kommt.</p>
+    <p class="go"><a class="btn" href="#join" data-t="cta1">Platz sichern</a><a class="btn quiet" href="#film" data-t="cta2">Film ansehen</a></p>
+    <p class="soon" data-t="h0">Noch ist es nicht so weit. Sichere dir einen Platz, und du erfährst sofort, wenn es losgeht.</p>
   </div>
 </section>
 
 <section class="film" id="film">
   <div class="wrap">
-    <h2 data-t="film1">Eine halbe Minute am Spieltisch</h2>
-    <video id="play20" controls muted playsinline preload="none" width="1280" height="720" src="../video/de-wide.mp4" data-tall="../video/de-tall.mp4" poster="../img/de-film.webp" data-poster="../img/de-film-tall.webp" data-says="film2" aria-label="Szenen aus dem Spiel: Ein schwarzer Brief kommt an, der Würfel entscheidet, es kommt zum Kampf. Danach steigt ein Held eine Stufe auf, ein anderer greift zum Bogen, und in der Schmiede wird gefeilscht"></video>
+    <h2 data-t="film1">Ein ganzer Abend in knapp zwei Minuten</h2>
+    <video id="play20" controls muted playsinline preload="none" width="1280" height="720" src="../video/de-wide.mp4" data-tall="../video/de-tall.mp4" poster="../img/de-film.webp" data-poster="../img/de-film-tall.webp" data-says="film2" aria-label="Szenen aus dem Spiel: Ein schwarzer Brief kommt an, jemand fragt nach und schleicht sich an die Verfolger heran, der Würfel entscheidet, und im Regen wird gekämpft. Danach lernt ein Magier einen neuen Zauber, ein Kämpfer greift zum Bogen, vier Helden sitzen am Feuer, und am Ende erwacht ein weisser Drache"></video>
+    <div class="marks" id="marks" role="group" aria-label="Szenen des Films" data-says="film7" hidden><button type="button" value="0" data-t="c01">Der Brief</button><button type="button" value="27.5" data-t="c02">Deine Idee</button><button type="button" value="34.1" data-t="c03">Der Würfel</button><button type="button" value="50.9" data-t="c04">Der Kampf</button><button type="button" value="58.5" data-t="c05">Ein neuer Zauber</button><button type="button" value="71.1" data-t="c06">Neue Ausrüstung</button><button type="button" value="77.7" data-t="c07">Das Feuer</button><button type="button" value="85.9" data-t="c08">Der Drache</button></div>
     <p class="filmgo" hidden><button class="btn quiet" type="button" id="film-sound"><span data-t="film3">Mit Ton ansehen</span><span data-t="film4" hidden>Ton aus</span></button><button class="btn quiet" type="button" id="film-stop"><span data-t="film5">Anhalten</span><span data-t="film6" hidden>Abspielen</span></button></p>
-  </div>
-</section>
-
-<section class="cast" id="scene">
-  <div class="wrap">
-    <h2 data-t="y4">Wer bist du heute Abend?</h2>
-    <p class="mid" data-t="y3">Tipp auf einen Helden, und «Der Brief» beginnt: eine Winternacht im Gasthaus, etwa fünf Minuten lang. Sie kostet nichts, und installieren musst du auch nichts.</p>
-    <div class="heroes">
-    <a class="lean" href="../play/?lang=de&amp;hero=brann"><img loading="lazy" src="../img/hero-brann.webp" width="420" height="420" alt=""><b>Brann</b><span data-t="hb">Der Zwerg mit dem verbeulten Schild</span></a>
-    <a class="lean" href="../play/?lang=de&amp;hero=maeve"><img loading="lazy" src="../img/hero-maeve.webp" width="420" height="420" alt=""><b>Maeve</b><span data-t="hm">Die Hüterin des Herdfeuers</span></a>
-    <a class="lean" href="../play/?lang=de&amp;hero=zarek"><img loading="lazy" src="../img/hero-zarek.webp" width="420" height="420" alt=""><b>Zarek</b><span data-t="hz">Der Magier, den keine Akademie haben wollte</span></a>
-    <a class="lean" href="../play/?lang=de&amp;hero=aldric"><img loading="lazy" src="../img/hero-aldric.webp" width="420" height="420" alt=""><b>Aldric</b><span data-t="ha">Der Ritter mit den silbernen Schuppen</span></a>
-    </div>
   </div>
 </section>
 
 <section class="plays" id="features">
   <div class="wrap">
     <h2 data-t="g1">So spielt es sich</h2>
-    <article>
-      <div class="clip"><video controls muted loop playsinline preload="none" width="960" height="720" src="../video/de-say-wide.mp4" data-tall="../video/de-say-tall.mp4" poster="../img/de-say-wide.webp" data-poster="../img/de-say-tall.webp" data-says="a1" aria-label="Jemand tippt eine Idee ein, der Würfel rollt, und die Geschichte geht weiter"></video></div>
-      <div><h3 data-t="g2">Sag, was du tust</h3><p data-t="g3">Schreib es oder sprich es aus, ganz in deinen eigenen Worten. Wird es brenzlig, entscheidet der Würfel.</p></div>
-    </article>
-    <article>
-      <div class="clip"><video controls muted loop playsinline preload="none" width="960" height="720" src="../video/de-fight-wide.mp4" data-tall="../video/de-fight-tall.mp4" poster="../img/de-fight-wide.webp" data-poster="../img/de-fight-tall.webp" data-says="a2" aria-label="Ein Kampf im Wald: Ein Feuerpfeil trifft, ein Ork schlägt zurück, eine 20 fällt"></video></div>
-      <div><h3 data-t="b1">Und dann zieht einer das Schwert</h3><p data-t="b2">341 Monster, 339 Zauber und die Regeln der fünften Edition. An die muss sich auch der Drache halten.</p><p><a class="btn quiet" href="../play/?lang=de&amp;battle" data-t="b5">Jetzt kämpfen</a></p></div>
-    </article>
-    <article>
-      <div class="clip"><video controls muted loop playsinline preload="none" width="960" height="720" src="../video/de-grow-wide.mp4" data-tall="../video/de-grow-tall.mp4" poster="../img/de-grow-wide.webp" data-poster="../img/de-grow-tall.webp" data-says="a3" aria-label="Ein Held steigt eine Stufe auf, ein anderer tauscht Schwert und Schild gegen den Bogen, und in der Schmiede wird gefeilscht"></video></div>
-      <div><h3 data-t="v1">Werde zur Legende</h3><p data-t="v2">Lern neue Zauber, finde bessere Ausrüstung und feilsche mit der Schmiedin. Bis Stufe 20 hast du viel vor dir.</p></div>
-    </article>
+    <div class="stage">
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-say-wide.mp4" data-tall="../video/de-say-tall.mp4" poster="../img/de-say-wide.webp" data-poster="../img/de-say-tall.webp" data-says="a1" aria-label="Jemand tippt eine Idee in das Buch der Geschichte und schickt sie ab"></video></div>
+        <div class="words"><h3 data-t="g2">Sag, was du tust</h3><p data-t="g3">Schreib es oder sprich es aus, in deinen eigenen Worten. Falsche Antworten gibt es nicht.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-die-wide.mp4" data-tall="../video/de-die-tall.mp4" poster="../img/de-die-wide.webp" data-poster="../img/de-die-tall.webp" data-says="a2" aria-label="Der Würfel rollt, der Versuch misslingt, und die Geschichte geht von dort aus weiter"></video></div>
+        <div class="words"><h3 data-t="g4">Der Würfel entscheidet</h3><p data-t="g5">Wird es brenzlig, würfelst du. Ein schlechter Wurf ist nicht das Ende. Meistens wird die Geschichte dadurch erst richtig gut.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-draw-wide.mp4" data-tall="../video/de-draw-tall.mp4" poster="../img/de-draw-wide.webp" data-poster="../img/de-draw-tall.webp" data-says="a6" aria-label="Neben dem Text der Geschichte entsteht Strich für Strich eine Zeichnung"></video></div>
+        <div class="words"><h3 data-t="g6">Die Geschichte zeichnet sich selbst</h3><p data-t="g7">In grossen Momenten entsteht beim Lesen ein Bild. Deins hat vor dir noch niemand gesehen.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-four-wide.mp4" data-tall="../video/de-four-tall.mp4" poster="../img/de-four-wide.webp" data-poster="../img/de-four-tall.webp" data-says="a7" aria-label="Vier Leute schreiben, was ihr Held tut, und die nächste Seite erzählt, was daraus wird"></video></div>
+        <div class="words"><h3 data-t="g8">Vier Helden, eine Geschichte</h3><p data-t="g9">Alle sagen, was sie tun, und auf der nächsten Seite kommt jeder vor.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cast" id="scene">
+  <div class="wrap">
+    <h2 data-t="y4">Wer bist du heute Abend?</h2>
+    <p class="mid" data-t="y3">Sechzehn Helden können sofort losziehen. Oder du denkst dir deinen eigenen aus.</p>
+    <div class="stage heroes">
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-brann-wide.mp4" data-tall="../video/de-brann-tall.mp4" poster="../img/de-brann-wide.webp" data-poster="../img/de-brann-tall.webp" data-says="a8" aria-label="Brann schlägt im Regen einen Räuber nieder"></video></div>
+        <div class="face"><img loading="lazy" src="../img/hero-brann.webp" width="420" height="420" alt=""><b>Brann</b></div>
+        <div class="words"><h3 data-t="hb">Der Zwerg mit dem verbeulten Schild</h3><p data-t="hb2">Du siehst deine Chancen, bevor du zuschlägst. Den Rest macht der Würfel.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-maeve-wide.mp4" data-tall="../video/de-maeve-tall.mp4" poster="../img/de-maeve-wide.webp" data-poster="../img/de-maeve-tall.webp" data-says="a9" aria-label="Maeve heilt Brann mitten im Kampf gegen Skelette"></video></div>
+        <div class="face"><img loading="lazy" src="../img/hero-maeve.webp" width="420" height="420" alt=""><b>Maeve</b></div>
+        <div class="words"><h3 data-t="hm">Die Hüterin des Herdfeuers</h3><p data-t="hm2">Solange sie steht, bleibt keiner von euch liegen.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-zarek-wide.mp4" data-tall="../video/de-zarek-tall.mp4" poster="../img/de-zarek-wide.webp" data-poster="../img/de-zarek-tall.webp" data-says="a10" aria-label="Zarek wirft einen Feuerball auf zwei Orks und einen Gnoll"></video></div>
+        <div class="face"><img loading="lazy" src="../img/hero-zarek.webp" width="420" height="420" alt=""><b>Zarek</b></div>
+        <div class="words"><h3 data-t="hz">Der Magier, den keine Akademie haben wollte</h3><p data-t="hz2">Es gibt 339 Zauber. Wegen diesem hier haben alle Akademien abgelehnt.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-aldric-wide.mp4" data-tall="../video/de-aldric-tall.mp4" poster="../img/de-aldric-wide.webp" data-poster="../img/de-aldric-tall.webp" data-says="a11" aria-label="Aldric speit im Schnee Feuer auf zwei Wölfe"></video></div>
+        <div class="face"><img loading="lazy" src="../img/hero-aldric.webp" width="420" height="420" alt=""><b>Aldric</b></div>
+        <div class="words"><h3 data-t="ha">Der Ritter mit den silbernen Schuppen</h3><p data-t="ha2">Das Schwert trägt er eigentlich nur aus Höflichkeit.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-dragon-wide.mp4" data-tall="../video/de-dragon-tall.mp4" poster="../img/de-dragon-wide.webp" data-poster="../img/de-dragon-tall.webp" data-says="a12" aria-label="Ein weisser Drache überzieht alle vier Helden mit Eis"></video></div>
+        <div class="face"><img loading="lazy" src="../img/hero-dragon.webp" width="420" height="420" alt=""><b><span data-t="hd0">Und dann ist da noch der</span></b></div>
+        <div class="words"><h3 data-t="hd">Eines von 341 Monstern</h3><p data-t="hd2">Sie halten sich alle an die Regeln der fünften Edition. Auch der Drache.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="plays" id="legend">
+  <div class="wrap">
+    <h2 data-t="v1">Werde zur Legende</h2>
+    <div class="stage other">
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-level-wide.mp4" data-tall="../video/de-level-tall.mp4" poster="../img/de-level-wide.webp" data-poster="../img/de-level-tall.webp" data-says="a3" aria-label="Zarek erreicht Stufe 5 und wählt den Zauber Feuerball"></video></div>
+        <div class="words"><h3 data-t="v3">Lern dazu</h3><p data-t="v4">Aus jedem Kampf nimmst du etwas mit, von Stufe 1 bis ganz hinauf zu Stufe 20.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-gear-wide.mp4" data-tall="../video/de-gear-tall.mp4" poster="../img/de-gear-wide.webp" data-poster="../img/de-gear-tall.webp" data-says="a13" aria-label="Brann tauscht Schwert und Schild gegen einen Bogen, und sein gemaltes Bild verändert sich mit"></video></div>
+        <div class="words"><h3 data-t="v5">Zieh dich um</h3><p data-t="v6">Mit der Ausrüstung ändert sich auch das gemalte Bild deines Helden.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-haggle-wide.mp4" data-tall="../video/de-haggle-tall.mp4" poster="../img/de-haggle-wide.webp" data-poster="../img/de-haggle-tall.webp" data-says="a15" aria-label="In der Schmiede wird gefeilscht, und die Preise fallen um ein Fünftel"></video></div>
+        <div class="words"><h3 data-t="v7">Feilsche mit der Schmiedin</h3><p data-t="v8">Sie hat schon viele Helden kommen und gehen sehen. Gib ihr einen guten Grund.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="../video/de-journal-wide.mp4" data-tall="../video/de-journal-tall.mp4" poster="../img/de-journal-wide.webp" data-poster="../img/de-journal-tall.webp" data-says="a14" aria-label="Das Tagebuch: Leute, denen du begegnet bist, was man über einen weissen Drachen weiss, und die grossen Momente der Geschichte"></video></div>
+        <div class="words"><h3 data-t="v9">Vergiss nichts</h3><p data-t="v10">Jeder Name, jede Spur und jedes Versprechen steht in deinem Tagebuch. Am Ende wird daraus ein Buch zum Behalten.</p></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -111,7 +163,7 @@
 </section>
 
 <section class="camp">
-  <img loading="lazy" src="../img/de-camp.webp" width="1500" height="542" alt="Drei Reisende nachts am Lagerfeuer im Wald" data-alt="a5">
+  <video id="fire" muted loop playsinline preload="none" width="1600" height="900" src="../video/fire-wide.mp4" data-tall="../video/fire-tall.mp4" poster="../img/fire-wide.webp" data-poster="../img/fire-tall.webp" data-says="a5" aria-label="Vier Helden stehen nachts im Wald um ein Lagerfeuer, und es schneit"></video>
   <canvas class="embers" data-from=".5,.62" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 data-t="c1">Schliess die Augen</h2>
@@ -122,15 +174,15 @@
 
 <section class="full" id="full">
   <div class="wrap">
-    <h2 data-t="r1">Die Demo ist nur der Anfang</h2>
-    <p class="mid" data-t="r2">In der Vollversion erlebst du deine eigene Geschichte, und die geht jedes Mal anders aus.</p>
+    <h2 data-t="r1">Alles andere bestimmt ihr</h2>
+    <p class="mid" data-t="r2">Die Geschichte gehört euch, und sie geht jedes Mal anders aus.</p>
     <div class="cards">
       <article class="lean self"><div class="pic"><img loading="lazy" src="../img/hero-maeve.webp" width="420" height="420" alt=""><img loading="lazy" src="../img/fig-maeve.webp" width="228" height="460" alt=""></div><h3 data-t="e1">Ein Held, der nur dir gehört</h3><p data-t="e2">Zwölf Klassen, neun Völker. Lad ein Bild hoch, und dein Held wird danach gemalt.</p></article>
       <article class="lean friends"><div class="pic"><img loading="lazy" src="../img/fig-brann.webp" alt=""><img loading="lazy" src="../img/fig-zarek.webp" alt=""><img loading="lazy" src="../img/fig-maeve.webp" alt=""><img loading="lazy" src="../img/fig-aldric.webp" alt=""></div><h3 data-t="t1">Ein Link, und alle sind dabei</h3><p data-t="t2">Ihr spielt bis zu viert am selben Tisch. Wer später kommt, steigt mitten in der Geschichte ein.</p></article>
       <article class="lean"><div class="pic"><img loading="lazy" src="../img/sketch-wolves.webp" width="1000" height="671" alt=""></div><h3 data-t="m1">Immer wieder eine neue Geschichte</h3><p data-t="m2">Heldenhaft, düster, lustig oder gemütlich, für einen Abend oder für viele. Du entscheidest.</p></article>
-      <article class="lean"><div class="pic"><img loading="lazy" src="../img/de-people.webp" width="1200" height="861" alt="Das Tagebuch, aufgeschlagen bei den Personen: links die Porträts, rechts, was über einen Ritter bekannt ist" data-alt="a14"></div><h3 data-t="j1">Ein Tagebuch, das sich selbst schreibt</h3><p data-t="j2">Es merkt sich jeden Namen und jedes Versprechen. Am Ende wird daraus ein Buch zum Behalten.</p></article>
+      <article class="lean along"><div class="pic"><img loading="lazy" src="../img/fig-lerroth.webp" width="242" height="560" alt=""><img loading="lazy" src="../img/fig-ottar.webp" width="216" height="560" alt=""></div><h3 data-t="j1">Manche kommen einfach mit</h3><p data-t="j2">Wer dir unterwegs begegnet, zieht vielleicht mit dir weiter, mit eigener Klinge und einer Meinung zu allem.</p></article>
       <article class="lean"><div class="pic"><img loading="lazy" src="../img/sketch-castle.webp" width="1000" height="671" alt=""></div><h3 data-t="bk1">Das Abenteuer aus deinem Regal</h3><p data-t="bk2">Du hast ein Abenteuer als PDF? Die KI leitet es, und du darfst endlich selbst mitspielen.</p></article>
-      <article class="lean phone"><div class="pic"><img loading="lazy" src="../img/de-phone-story.webp" width="540" height="1169" alt="Die Geschichte auf dem Handy" data-alt="a9"></div><h3 data-t="t4">Vom Schreibtisch aufs Sofa</h3><p data-t="t5">Fang am Computer an und spiel auf dem Handy weiter, auf Deutsch oder Englisch.</p></article>
+      <article class="lean phone"><div class="pic"><img loading="lazy" src="../img/de-phone-story.webp" width="540" height="1169" alt="Die Geschichte auf dem Handy" data-alt="a16"></div><h3 data-t="t4">Vom Schreibtisch aufs Sofa</h3><p data-t="t5">Fang am Computer an und spiel auf dem Handy weiter, auf Deutsch oder Englisch.</p></article>
     </div>
   </div>
 </section>
@@ -159,7 +211,8 @@
 <section class="iron" id="questions">
   <div class="wrap faq">
     <h2 data-t="z1">Fragen am Tresen</h2>
-    <details><summary data-t="z12">Wann kommt die Vollversion?</summary><p data-t="z13">Ein Datum gibt es noch nicht. Sichere dir einen Platz, dann bekommst du eine E-Mail, sobald es losgeht.</p></details>
+    <details><summary data-t="z12">Wann geht es los?</summary><p data-t="z13">Ein Datum gibt es noch nicht. Sichere dir einen Platz, dann bekommst du eine E-Mail, sobald es losgeht.</p></details>
+    <details><summary data-t="z24">Kann ich es ausprobieren, bevor ich bezahle?</summary><p data-t="z25">Ja. Jeder neue Tisch beginnt mit 100 Cinders, die nichts kosten. Das sind etwa 18 Antworten, genug, um deinen Helden ins Herz zu schliessen oder ihn in ernste Schwierigkeiten zu bringen.</p></details>
     <details><summary data-t="z2">Muss ich die Regeln kennen?</summary><p data-t="z3">Nein. Sag einfach, was du vorhast. Das Spiel rechnet für dich, sagt dir, wann du würfeln musst, und erklärt dir jeden Begriff. Und wenn du die Regeln auswendig kannst: Sie sind alle da.</p></details>
     <details><summary data-t="z4">Ist der Spielleiter wirklich eine KI?</summary><p data-t="z5">Ja. Sie erzählt die Geschichte, spielt alle, denen du begegnest, und leiht ihnen ihre Stimme. Auch die Bilder malt eine KI. An den Würfeln und den Regeln kann sie nicht drehen, und was dein Held tut, entscheidest immer du.</p></details>
     <details><summary data-t="z6">Und wenn wir einen Kampf verlieren?</summary><p data-t="z7">Das kommt darauf an, wie streng ihr spielt. Solange jemand überlebt, geht es am nächsten Morgen weiter, verletzt und mit weniger Gold im Beutel. Auf der härtesten Stufe kennen die Gegner keine Gnade, und wenn niemand überlebt, endet das Abenteuer.</p></details>

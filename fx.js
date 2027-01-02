@@ -20,33 +20,64 @@ function fit(c, max = 2) {
   const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return [g, w, h];
 }
 
-// ---- the film and the clips: they play without sound while they can be seen, upright on a phone. Without this script they have the browser's own buttons.
+// ---- the films: they play without sound while they can be seen, upright on a phone. Without this script they have the browser's own buttons.
 const tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches;
-/** Plays `video` while it can be seen; the returned function stops it and starts it again. */
-function plays(video, w, h) {
-  if (tall) { video.poster = video.dataset.poster; video.src = video.dataset.tall; video.width = w; video.height = h; }
-  let halted = calm || !!navigator.connection?.saveData;
-  const play = () => video.play().catch(() => {});
-  const toggle = (on = video.paused) => { halted = !on; if (on) play(); else video.pause(); };
-  video.controls = false; video.loop = true; video.addEventListener('click', () => toggle());
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting) video.pause(); else if (!halted) play(); }, { threshold: .35 }).observe(video);
-  return toggle;
+const still = calm || !!navigator.connection?.saveData;
+/** The upright film in place of the wide one, for a phone. */
+function upright(video, w, h) { if (tall) { video.poster = video.dataset.poster; video.src = video.dataset.tall; video.width = w; video.height = h; } }
+/** Plays `video` while it can be seen and `mayPlay` allows it; the returned function stops it and starts it again. */
+function plays(video, mayPlay = () => true) {
+  let halted = still, seen = false;
+  const go = () => { if (seen && !halted && mayPlay()) video.play().catch(() => {}); else video.pause(); };
+  const toggle = (on = video.paused) => { halted = !on; seen ||= on; go(); };
+  video.controls = false;
+  new IntersectionObserver((es) => { seen = es.at(-1).intersectionRatio >= .35; go(); }, { threshold: [0, .35] }).observe(video);
+  return Object.assign(toggle, { go });
 }
 {
-  const film = $('#play20'), sound = $('#film-sound'), stop = $('#film-stop'), toggle = plays(film, 720, 1280);
-  const flip = (button, on) => { const [a, b] = button.children; a.hidden = on; b.hidden = !on; };
+  const film = $('#play20'), sound = $('#film-sound'), stop = $('#film-stop'), marks = $('#marks'); upright(film, 720, 1280);
+  const toggle = plays(film), flip = (button, on) => { const [a, b] = button.children; a.hidden = on; b.hidden = !on; };
   const show = () => { flip(stop, film.paused); flip(sound, !film.muted); };
-  sound.parentElement.hidden = false; show();
+  sound.parentElement.hidden = marks.hidden = false; film.loop = true; show();
   for (const e of ['play', 'pause', 'volumechange']) film.addEventListener(e, show);
+  film.addEventListener('click', () => toggle());
   stop.addEventListener('click', () => toggle());
   sound.addEventListener('click', () => { film.muted = !film.muted; if (!film.muted) { film.currentTime = 0; toggle(true); } });
+  // The scenes below the film: a click goes there, and the one that plays is lit.
+  const scenes = $$('button', marks);
+  scenes.forEach((b) => b.addEventListener('click', () => { film.currentTime = Number(b.value); toggle(true); }));
+  film.addEventListener('timeupdate', () => { const now = scenes.findLast((b) => Number(b.value) <= film.currentTime + .05); scenes.forEach((b) => { if (b === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); });
 }
-$$('.clip video').forEach((video) => {
-  const toggle = plays(video, 720, 900), stop = document.createElement('button');
-  const show = () => { stop.className = video.paused ? 'halted' : ''; stop.setAttribute('aria-label', say(video.paused ? ['Play', 'Abspielen'] : ['Pause', 'Anhalten'])); };
-  stop.type = 'button'; stop.addEventListener('click', () => toggle()); video.after(stop); show();
-  for (const e of ['play', 'pause']) video.addEventListener(e, show);
+
+// ---- the stages: one clip plays, large, and when it is over the next one follows. Whoever picks one keeps it: then it starts over, and nothing moves on by itself.
+$$('.stage').forEach((stage) => {
+  const acts = $$('article', stage), clips = acts.map((a) => $('video', a)); let now = 0, picked = false;
+  const buttons = acts.map((a, i) => {
+    const face = $('.face', a), head = $('h3', a), b = document.createElement('button'); b.type = 'button';
+    if (face) { b.className = 'face'; b.append(...face.childNodes); face.replaceWith(b); } else { b.append(...head.childNodes); head.append(b); const p = $('p', a), out = document.createElement('span'), inner = document.createElement('span'); inner.append(...p.childNodes); out.append(inner); p.append(out); }
+    b.addEventListener('click', () => { picked = true; show(i, true); if (clips[i].getBoundingClientRect().top < 40) clips[i].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
+    return b;
+  });
+  const toggles = clips.map((v, i) => {
+    upright(v, 720, 900);
+    const toggle = plays(v, () => i === now), stop = document.createElement('button');
+    const mark = () => { const off = v.paused && (still || !v.ended); stop.className = off ? 'halted' : ''; stop.setAttribute('aria-label', say(off ? ['Play', 'Abspielen'] : ['Pause', 'Anhalten'])); };
+    stop.type = 'button'; stop.addEventListener('click', () => toggle()); v.addEventListener('click', () => toggle()); v.after(stop); mark();
+    for (const e of ['play', 'pause']) v.addEventListener(e, mark);
+    v.addEventListener('timeupdate', () => { if (i !== now || !v.duration) return; acts[i].style.setProperty('--done', (v.currentTime / v.duration).toFixed(3)); if (v.currentTime > v.duration / 2 && !picked) clips[(i + 1) % clips.length].preload = 'auto'; });
+    if (!still) v.addEventListener('ended', () => show(picked ? i : (i + 1) % clips.length, true));
+    return toggle;
+  });
+  function show(i, start) {
+    clips[now].pause(); now = i; if (clips[i].readyState) clips[i].currentTime = 0;
+    acts.forEach((a, k) => { a.classList.toggle('on', k === i); buttons[k].setAttribute('aria-pressed', String(k === i)); });
+    if (start) toggles[i](true);
+  }
+  stage.classList.add('live'); show(0);
 });
+
+// ---- the campfire burns while it can be seen
+{ const fire = $('#fire'); upright(fire, 720, 1280); plays(fire); }
 
 // ---- embers over the hearth and the campfire
 if (!calm) $$('canvas.embers').forEach((c) => {
@@ -104,7 +135,7 @@ if (hear) {
   voice.addEventListener('ended', () => setTimeout(stop, 1800)); voice.addEventListener('error', stop);
   hear.addEventListener('click', () => {
     if (hear.getAttribute('aria-pressed') === 'true') return stop();
-    hear.setAttribute('aria-pressed', 'true'); voice.src = say(FILE); tune.src = ROOT + 'play/sound/camp-1.mp3'; tune.volume = .22; voice.play().catch(stop); tune.play().catch(() => {});
+    hear.setAttribute('aria-pressed', 'true'); voice.src = say(FILE); tune.src = ROOT + 'audio/camp-song.mp3'; tune.volume = .22; voice.play().catch(stop); tune.play().catch(() => {});
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 }

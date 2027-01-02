@@ -1,3 +1,4 @@
+// What every page of the homepage needs: the language, the pictures seen large, the list of the page and the film.
 {
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const KEY = 'hearthforge.site.lang', asked = new URLSearchParams(location.search).get('lang');

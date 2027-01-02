@@ -31,11 +31,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#scene" data-t="skip">Skip to the playable part</a>
+<a class="skip" href="#film" data-t="skip">Skip to the film</a>
 <header class="bar">
   <a class="brand" href="#top"><img src="img/mark.webp" width="34" height="34" alt="">Hearthforge</a>
   <nav aria-label="Sections">
-    <a class="btn" href="#scene" data-t="n1">Play</a>
+    <a href="#film" data-t="n1">The film</a>
     <a href="#features" data-t="n2">The game</a>
     <a href="#plans" data-t="n3">Prices</a>
     <a href="#questions" data-t="n6">Questions</a>
@@ -59,47 +59,99 @@
     <img class="logo" src="img/logo.webp" width="620" height="452" alt="Hearthforge">
     <h1 data-t="h1">Pull up a chair. The dice are warm.</h1>
     <p data-t="lead">A fantasy roleplaying game for one to four players, with an AI Dungeon Master who never tires. In your browser.</p>
-    <p class="go"><a class="btn" href="play/?lang=en" data-t="cta2">Play the demo, free</a><a class="btn quiet" href="#join" data-t="cta1">Save your seat</a></p>
-    <p class="soon" data-t="h0">The demo is ready. Save your seat, and we will tell you when the full game opens.</p>
+    <p class="go"><a class="btn" href="#join" data-t="cta1">Save your seat</a><a class="btn quiet" href="#film" data-t="cta2">Watch the film</a></p>
+    <p class="soon" data-t="h0">We are not open yet. Save your seat, and you will know the moment we are.</p>
   </div>
 </section>
 
 <section class="film" id="film">
   <div class="wrap">
-    <h2 data-t="film1">Half a minute at the table</h2>
-    <video id="play20" controls muted playsinline preload="none" width="1280" height="720" src="video/en-wide.mp4" data-tall="video/en-tall.mp4" poster="img/en-film.webp" data-poster="img/en-film-tall.webp" data-says="film2" aria-label="Scenes from the game: a black letter arrives, a die decides, a fight breaks out, a hero levels up, swaps sword and shield for a bow and haggles with the smith"></video>
+    <h2 data-t="film1">A whole evening in under two minutes</h2>
+    <video id="play20" controls muted playsinline preload="none" width="1280" height="720" src="video/en-wide.mp4" data-tall="video/en-tall.mp4" poster="img/en-film.webp" data-poster="img/en-film-tall.webp" data-says="film2" aria-label="Scenes from the game: a black letter arrives, a player asks about it and sneaks up on the pursuers, a die decides, swords are drawn in the rain, a mage learns a new spell, a fighter takes up a bow, four heroes sit by the fire, and in the end a white dragon wakes"></video>
+    <div class="marks" id="marks" role="group" aria-label="Scenes of the film" data-says="film7" hidden><button type="button" value="0" data-t="c01">The letter</button><button type="button" value="27.5" data-t="c02">Your idea</button><button type="button" value="34.1" data-t="c03">The die</button><button type="button" value="50.9" data-t="c04">The fight</button><button type="button" value="58.5" data-t="c05">A new spell</button><button type="button" value="71.1" data-t="c06">New gear</button><button type="button" value="77.7" data-t="c07">The fire</button><button type="button" value="85.9" data-t="c08">The dragon</button></div>
     <p class="filmgo" hidden><button class="btn quiet" type="button" id="film-sound"><span data-t="film3">Watch with sound</span><span data-t="film4" hidden>Sound off</span></button><button class="btn quiet" type="button" id="film-stop"><span data-t="film5">Pause</span><span data-t="film6" hidden>Play</span></button></p>
-  </div>
-</section>
-
-<section class="cast" id="scene">
-  <div class="wrap">
-    <h2 data-t="y4">Who are you tonight?</h2>
-    <p class="mid" data-t="y3">Pick a hero, and “The Letter” begins: a winter night, a lonely inn, about five minutes. Free, with nothing to install.</p>
-    <div class="heroes">
-    <a class="lean" href="play/?lang=en&amp;hero=brann"><img loading="lazy" src="img/hero-brann.webp" width="420" height="420" alt=""><b>Brann</b><span data-t="hb">The dwarf with the dented shield</span></a>
-    <a class="lean" href="play/?lang=en&amp;hero=maeve"><img loading="lazy" src="img/hero-maeve.webp" width="420" height="420" alt=""><b>Maeve</b><span data-t="hm">The keeper of the hearth-fire</span></a>
-    <a class="lean" href="play/?lang=en&amp;hero=zarek"><img loading="lazy" src="img/hero-zarek.webp" width="420" height="420" alt=""><b>Zarek</b><span data-t="hz">The mage no academy would have</span></a>
-    <a class="lean" href="play/?lang=en&amp;hero=aldric"><img loading="lazy" src="img/hero-aldric.webp" width="420" height="420" alt=""><b>Aldric</b><span data-t="ha">The knight with silver scales</span></a>
-    </div>
   </div>
 </section>
 
 <section class="plays" id="features">
   <div class="wrap">
     <h2 data-t="g1">This is how it plays</h2>
-    <article>
-      <div class="clip"><video controls muted loop playsinline preload="none" width="960" height="720" src="video/en-say-wide.mp4" data-tall="video/en-say-tall.mp4" poster="img/en-say-wide.webp" data-poster="img/en-say-tall.webp" data-says="a1" aria-label="A player types an idea, the die rolls, and the story goes on"></video></div>
-      <div><h3 data-t="g2">Say what you do</h3><p data-t="g3">Type it or say it out loud, in your own words. When it gets risky, the die decides.</p></div>
-    </article>
-    <article>
-      <div class="clip"><video controls muted loop playsinline preload="none" width="960" height="720" src="video/en-fight-wide.mp4" data-tall="video/en-fight-tall.mp4" poster="img/en-fight-wide.webp" data-poster="img/en-fight-tall.webp" data-says="a2" aria-label="A fight in the forest: a bolt of fire hits, an orc strikes back, a 20 is rolled"></video></div>
-      <div><h3 data-t="b1">Then someone draws a sword</h3><p data-t="b2">341 monsters, 339 spells, and the rules of the fifth edition. The dragon has to follow them too.</p><p><a class="btn quiet" href="play/?lang=en&amp;battle" data-t="b5">Fight now</a></p></div>
-    </article>
-    <article>
-      <div class="clip"><video controls muted loop playsinline preload="none" width="960" height="720" src="video/en-grow-wide.mp4" data-tall="video/en-grow-tall.mp4" poster="img/en-grow-wide.webp" data-poster="img/en-grow-tall.webp" data-says="a3" aria-label="A hero reaches the next level, swaps sword and shield for a bow and haggles with the smith"></video></div>
-      <div><h3 data-t="v1">Become a legend</h3><p data-t="v2">New spells, better gear, a smith you can haggle with. Your hero can go all the way to level 20.</p></div>
-    </article>
+    <div class="stage">
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-say-wide.mp4" data-tall="video/en-say-tall.mp4" poster="img/en-say-wide.webp" data-poster="img/en-say-tall.webp" data-says="a1" aria-label="A player types an idea into the book of the story and sends it"></video></div>
+        <div class="words"><h3 data-t="g2">Say what you do</h3><p data-t="g3">Type it or say it out loud, in your own words. There is no list of right answers.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-die-wide.mp4" data-tall="video/en-die-tall.mp4" poster="img/en-die-wide.webp" data-poster="img/en-die-tall.webp" data-says="a2" aria-label="The die rolls, the attempt fails, and the story goes on from there"></video></div>
+        <div class="words"><h3 data-t="g4">The die decides</h3><p data-t="g5">When it gets risky, you roll. A bad throw is not the end. Most of the time it makes the better story.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-draw-wide.mp4" data-tall="video/en-draw-tall.mp4" poster="img/en-draw-wide.webp" data-poster="img/en-draw-tall.webp" data-says="a6" aria-label="A drawing appears line by line beside the text of the story"></video></div>
+        <div class="words"><h3 data-t="g6">The story draws itself</h3><p data-t="g7">Great moments appear as a drawing while you read. Nobody has ever seen yours before.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-four-wide.mp4" data-tall="video/en-four-tall.mp4" poster="img/en-four-wide.webp" data-poster="img/en-four-tall.webp" data-says="a7" aria-label="Four players each write what their hero does, and the next page tells what comes of it"></video></div>
+        <div class="words"><h3 data-t="g8">Four heroes, one story</h3><p data-t="g9">Everybody says what they do, and the next page has all of you in it.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cast" id="scene">
+  <div class="wrap">
+    <h2 data-t="y4">Who are you tonight?</h2>
+    <p class="mid" data-t="y3">Sixteen heroes are ready to leave at once. Or you make up your own.</p>
+    <div class="stage heroes">
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-brann-wide.mp4" data-tall="video/en-brann-tall.mp4" poster="img/en-brann-wide.webp" data-poster="img/en-brann-tall.webp" data-says="a8" aria-label="Brann strikes down a robber in the rain"></video></div>
+        <div class="face"><img loading="lazy" src="img/hero-brann.webp" width="420" height="420" alt=""><b>Brann</b></div>
+        <div class="words"><h3 data-t="hb">The dwarf with the dented shield</h3><p data-t="hb2">You see your chances before you strike. The rest is up to the die.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-maeve-wide.mp4" data-tall="video/en-maeve-tall.mp4" poster="img/en-maeve-wide.webp" data-poster="img/en-maeve-tall.webp" data-says="a9" aria-label="Maeve heals Brann in the middle of a fight against skeletons"></video></div>
+        <div class="face"><img loading="lazy" src="img/hero-maeve.webp" width="420" height="420" alt=""><b>Maeve</b></div>
+        <div class="words"><h3 data-t="hm">The keeper of the hearth-fire</h3><p data-t="hm2">As long as she stands, nobody stays on the ground.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-zarek-wide.mp4" data-tall="video/en-zarek-tall.mp4" poster="img/en-zarek-wide.webp" data-poster="img/en-zarek-tall.webp" data-says="a10" aria-label="Zarek throws a fireball at two orcs and a gnoll"></video></div>
+        <div class="face"><img loading="lazy" src="img/hero-zarek.webp" width="420" height="420" alt=""><b>Zarek</b></div>
+        <div class="words"><h3 data-t="hz">The mage no academy would have</h3><p data-t="hz2">There are 339 spells. This one is the reason the academies said no.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-aldric-wide.mp4" data-tall="video/en-aldric-tall.mp4" poster="img/en-aldric-wide.webp" data-poster="img/en-aldric-tall.webp" data-says="a11" aria-label="Aldric breathes fire at two wolves in the snow"></video></div>
+        <div class="face"><img loading="lazy" src="img/hero-aldric.webp" width="420" height="420" alt=""><b>Aldric</b></div>
+        <div class="words"><h3 data-t="ha">The knight with silver scales</h3><p data-t="ha2">He carries the sword mostly to be polite.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-dragon-wide.mp4" data-tall="video/en-dragon-tall.mp4" poster="img/en-dragon-wide.webp" data-poster="img/en-dragon-tall.webp" data-says="a12" aria-label="A white dragon breathes ice over all four heroes"></video></div>
+        <div class="face"><img loading="lazy" src="img/hero-dragon.webp" width="420" height="420" alt=""><b><span data-t="hd0">And then there is this one</span></b></div>
+        <div class="words"><h3 data-t="hd">One of 341 monsters</h3><p data-t="hd2">They all follow the rules of the fifth edition. So does the dragon.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="plays" id="legend">
+  <div class="wrap">
+    <h2 data-t="v1">Become a legend</h2>
+    <div class="stage other">
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-level-wide.mp4" data-tall="video/en-level-tall.mp4" poster="img/en-level-wide.webp" data-poster="img/en-level-tall.webp" data-says="a3" aria-label="Zarek reaches level 5 and picks the spell Fireball"></video></div>
+        <div class="words"><h3 data-t="v3">Learn something new</h3><p data-t="v4">Every fight teaches you something, from level 1 all the way to level 20.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-gear-wide.mp4" data-tall="video/en-gear-tall.mp4" poster="img/en-gear-wide.webp" data-poster="img/en-gear-tall.webp" data-says="a13" aria-label="Brann swaps sword and shield for a bow, and his painted picture changes with it"></video></div>
+        <div class="words"><h3 data-t="v5">Put it on and take a look</h3><p data-t="v6">Change your gear, and the painting of your hero changes too.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-haggle-wide.mp4" data-tall="video/en-haggle-tall.mp4" poster="img/en-haggle-wide.webp" data-poster="img/en-haggle-tall.webp" data-says="a15" aria-label="A player haggles at the smithy, and the prices drop by a fifth"></video></div>
+        <div class="words"><h3 data-t="v7">Haggle with the smith</h3><p data-t="v8">She has seen plenty of heroes come and go. Give her a good reason.</p></div>
+      </article>
+      <article>
+        <div class="clip"><video controls muted playsinline preload="none" width="1080" height="720" src="video/en-journal-wide.mp4" data-tall="video/en-journal-tall.mp4" poster="img/en-journal-wide.webp" data-poster="img/en-journal-tall.webp" data-says="a14" aria-label="The journal: people you have met, what is known about a white dragon, and the great moments of the story"></video></div>
+        <div class="words"><h3 data-t="v9">Forget nothing</h3><p data-t="v10">Every name, every clue and every promise is in your journal. In the end it becomes a book to keep.</p></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -117,7 +169,7 @@
 </section>
 
 <section class="camp">
-  <img loading="lazy" src="img/en-camp.webp" width="1500" height="542" alt="Three travellers around a campfire in the woods at night" data-alt="a5">
+  <video id="fire" muted loop playsinline preload="none" width="1600" height="900" src="video/fire-wide.mp4" data-tall="video/fire-tall.mp4" poster="img/fire-wide.webp" data-poster="img/fire-tall.webp" data-says="a5" aria-label="Four heroes stand around a campfire in the woods at night while snow falls"></video>
   <canvas class="embers" data-from=".5,.62" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 data-t="c1">Close your eyes</h2>
@@ -128,15 +180,15 @@
 
 <section class="full" id="full">
   <div class="wrap">
-    <h2 data-t="r1">The demo is only the beginning</h2>
-    <p class="mid" data-t="r2">In the full game the story belongs to you, and it comes out differently every time.</p>
+    <h2 data-t="r1">Everything else is up to you</h2>
+    <p class="mid" data-t="r2">The story belongs to your table, and it comes out differently every time.</p>
     <div class="cards">
       <article class="lean self"><div class="pic"><img loading="lazy" src="img/hero-maeve.webp" width="420" height="420" alt=""><img loading="lazy" src="img/fig-maeve.webp" width="228" height="460" alt=""></div><h3 data-t="e1">Your own hero</h3><p data-t="e2">Twelve classes, nine species. Add a picture, and your hero is painted after it.</p></article>
       <article class="lean friends"><div class="pic"><img loading="lazy" src="img/fig-brann.webp" alt=""><img loading="lazy" src="img/fig-zarek.webp" alt=""><img loading="lazy" src="img/fig-maeve.webp" alt=""><img loading="lazy" src="img/fig-aldric.webp" alt=""></div><h3 data-t="t1">One link, and they are in</h3><p data-t="t2">Up to four of you at one table. Latecomers join in the middle of the story.</p></article>
       <article class="lean"><div class="pic"><img loading="lazy" src="img/sketch-wolves.webp" width="1000" height="671" alt=""></div><h3 data-t="m1">Never the same story twice</h3><p data-t="m2">Heroic, grim, funny or cosy, for one evening or for many. You choose.</p></article>
-      <article class="lean"><div class="pic"><img loading="lazy" src="img/en-people.webp" width="1200" height="861" alt="The journal, open at the people you have met: portraits on the left, what is known about a knight on the right" data-alt="a14"></div><h3 data-t="j1">A journal that writes itself</h3><p data-t="j2">It remembers every name and every promise. In the end it becomes a book to keep.</p></article>
+      <article class="lean along"><div class="pic"><img loading="lazy" src="img/fig-lerroth.webp" width="242" height="560" alt=""><img loading="lazy" src="img/fig-ottar.webp" width="216" height="560" alt=""></div><h3 data-t="j1">Some of them come along</h3><p data-t="j2">People you meet may travel with you, with a blade of their own and an opinion on everything.</p></article>
       <article class="lean"><div class="pic"><img loading="lazy" src="img/sketch-castle.webp" width="1000" height="671" alt=""></div><h3 data-t="bk1">The adventure on your shelf</h3><p data-t="bk2">Do you own an adventure as a PDF? The Dungeon Master runs it, and you finally get to play.</p></article>
-      <article class="lean phone"><div class="pic"><img loading="lazy" src="img/en-phone-story.webp" width="540" height="1169" alt="The story on a phone" data-alt="a9"></div><h3 data-t="t4">From the desk to the sofa</h3><p data-t="t5">Start on the big screen and go on with your phone. In English or German.</p></article>
+      <article class="lean phone"><div class="pic"><img loading="lazy" src="img/en-phone-story.webp" width="540" height="1169" alt="The story on a phone" data-alt="a16"></div><h3 data-t="t4">From the desk to the sofa</h3><p data-t="t5">Start on the big screen and go on with your phone. In English or German.</p></article>
     </div>
   </div>
 </section>
@@ -165,7 +217,8 @@
 <section class="iron" id="questions">
   <div class="wrap faq">
     <h2 data-t="z1">Asked at the bar</h2>
-    <details><summary data-t="z12">When does the full game open?</summary><p data-t="z13">There is no date yet. Save your seat, and you will get an email as soon as it opens.</p></details>
+    <details><summary data-t="z12">When can we start?</summary><p data-t="z13">There is no date yet. Save your seat, and you will get an email as soon as the first tables open.</p></details>
+    <details><summary data-t="z24">Can I try it before I pay?</summary><p data-t="z25">Yes. Every new table begins with 100 free Cinders. That is about 18 answers, enough to fall in love with your hero or get into serious trouble.</p></details>
     <details><summary data-t="z2">Do I have to know the rules?</summary><p data-t="z3">No. Say what you want to do. The game does the sums, tells you when to roll and explains every word on the page. If you know the rules by heart, they are all there.</p></details>
     <details><summary data-t="z4">Is the Dungeon Master really an AI?</summary><p data-t="z5">Yes. It tells the story, plays everyone you meet and gives them their voices, and the pictures are made by an AI as well. The dice and the rules are out of its reach. It cannot bend a roll, and it never decides for your hero.</p></details>
     <details><summary data-t="z6">What happens if we lose a fight?</summary><p data-t="z7">That depends on how strict your table is. If anyone survives, the story goes on the next morning, battered and with less gold in the purse. On the hardest setting enemies show no mercy, and if nobody survives, the adventure ends there.</p></details>
