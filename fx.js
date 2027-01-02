@@ -24,7 +24,7 @@ function fit(c, max = 2) {
 const tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 const still = calm || !!navigator.connection?.saveData;
 /** The upright film in place of the wide one, for a phone. */
-function upright(video, w, h) { if (tall) { video.poster = video.dataset.poster; video.src = video.dataset.tall; video.width = w; video.height = h; } }
+function upright(video, w, h) { if (tall) { video.classList.add('tall'); video.poster = video.dataset.poster; video.src = video.dataset.tall; video.width = w; video.height = h; } }
 /** Plays `video` while it can be seen and `mayPlay` allows it; the returned function stops it and starts it again. */
 function plays(video, mayPlay = () => true) {
   let halted = still, seen = false;
@@ -49,8 +49,21 @@ function plays(video, mayPlay = () => true) {
   film.addEventListener('timeupdate', () => { const now = scenes.findLast((b) => Number(b.value) <= film.currentTime + .05); scenes.forEach((b) => { if (b === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); });
 }
 
+/** A clip with a round button that stops it. `over` says what follows when it has played. */
+function act(v, mayPlay, over) {
+  upright(v, 720, 900);
+  const toggle = plays(v, mayPlay), stop = document.createElement('button');
+  const mark = () => { const off = v.paused && (still || !v.ended); stop.className = off ? 'halted' : ''; stop.setAttribute('aria-label', say(off ? ['Play', 'Abspielen'] : ['Pause', 'Anhalten'])); };
+  stop.type = 'button'; stop.addEventListener('click', () => toggle()); v.addEventListener('click', () => toggle()); v.after(stop); mark();
+  for (const e of ['play', 'pause']) v.addEventListener(e, mark);
+  if (!still) v.addEventListener('ended', over);
+  return toggle;
+}
+/** Plays a clip again after a moment in which its end can be read. */
+const again = (v, mayPlay = () => true) => () => setTimeout(() => { if (v.ended && mayPlay()) { v.currentTime = 0; v.play().catch(() => {}); } }, 2600);
+
 // ---- the stages: one clip plays, large, and when it is over the next one follows. Whoever picks one keeps it: then it starts over, and nothing moves on by itself.
-$$('.stage').forEach((stage) => {
+$$('.stage:not(.one)').forEach((stage) => {
   const acts = $$('article', stage), clips = acts.map((a) => $('video', a)); let now = 0, picked = false;
   const buttons = acts.map((a, i) => {
     const face = $('.face', a), head = $('h3', a), b = document.createElement('button'); b.type = 'button';
@@ -59,13 +72,8 @@ $$('.stage').forEach((stage) => {
     return b;
   });
   const toggles = clips.map((v, i) => {
-    upright(v, 720, 900);
-    const toggle = plays(v, () => i === now), stop = document.createElement('button');
-    const mark = () => { const off = v.paused && (still || !v.ended); stop.className = off ? 'halted' : ''; stop.setAttribute('aria-label', say(off ? ['Play', 'Abspielen'] : ['Pause', 'Anhalten'])); };
-    stop.type = 'button'; stop.addEventListener('click', () => toggle()); v.addEventListener('click', () => toggle()); v.after(stop); mark();
-    for (const e of ['play', 'pause']) v.addEventListener(e, mark);
+    const toggle = act(v, () => i === now, () => show(picked ? i : (i + 1) % clips.length, true));
     v.addEventListener('timeupdate', () => { if (i !== now || !v.duration) return; acts[i].style.setProperty('--done', (v.currentTime / v.duration).toFixed(3)); if (v.currentTime > v.duration / 2 && !picked) clips[(i + 1) % clips.length].preload = 'auto'; });
-    if (!still) v.addEventListener('ended', () => show(picked ? i : (i + 1) % clips.length, true));
     return toggle;
   });
   function show(i, start) {
@@ -75,6 +83,42 @@ $$('.stage').forEach((stage) => {
   }
   stage.classList.add('live'); show(0);
 });
+
+$$('.stage.one video').forEach((v) => act(v, undefined, again(v)));
+
+// ---- the long story: the step in the middle of the screen is lit and its clip plays, and a lantern goes down the thread
+const thread = $('.thread'), steps = $$('.thread > li'); let follow = () => {};
+if (thread) {
+  const wide = matchMedia('(min-width:901px) and (min-height:560px)'), clips = steps.map((l) => $('video', l)), pinned = () => !calm && wide.matches; let now = -1, was = 0, swing = 0;
+  const toggles = clips.map((v, i) => { const may = () => !pinned() || i === now; return act(v, may, again(v, may)); });
+  const lamp = document.createElement('span'); lamp.className = 'lantern'; lamp.setAttribute('aria-hidden', 'true');
+  lamp.innerHTML = '<svg viewBox="0 0 34 50" width="34" height="50"><path d="M17 1v6" stroke="#8a5f32" stroke-width="2"/><path d="M8 15c0-11 18-11 18 0" fill="none" stroke="#c98a45" stroke-width="2"/><path d="M6 15h22l-3 5H9z" fill="#7d4f26"/><path d="M8 20h18l2 20H6z" fill="#ffd38a"/><path d="M17 23c5 6 5 9 4 12-1 3-7 3-8 0-1-4 2-5 4-12z" fill="#fff3d2"/><path d="M8 20 6 40M17 20v3M26 20l2 20" stroke="#7d4f26" stroke-width="1.600" fill="none"/><path d="M4 40h26v4q0 3-3 3H7q-3 0-3-3z" fill="#7d4f26"/></svg>';
+  if (!calm) thread.append(lamp);
+  follow = () => {
+    const r = thread.getBoundingClientRect(), mid = innerHeight * .5; if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const lit = clamp((mid - r.top) / r.height); thread.style.setProperty('--lit', lit.toFixed(4));
+    swing = clamp(swing * .6 + (lit - was) * 900, -24, 24); was = lit; thread.style.setProperty('--swing', `${(-swing).toFixed(1)}deg`);
+    let at = 0; steps.forEach((l, i) => { const w = $('.words', l).getBoundingClientRect(), y = pinned() ? w.top : $('.day', l).getBoundingClientRect().top - 20; if (y < mid) at = i; l.classList.toggle('past', $('.day', l).getBoundingClientRect().top < mid); });
+    if (at === now) return;
+    const old = now; now = at; steps.forEach((l, i) => l.classList.toggle('on', i === at)); thread.closest('.story').dataset.at = at;
+    if (!pinned()) return;
+    if (clips[old]) clips[old].pause();
+    if (clips[at].readyState) clips[at].currentTime = 0; toggles[at].go(); if (clips[at + 1] && !still) clips[at + 1].preload = 'auto';
+  };
+  if (calm) steps.forEach((l) => l.classList.add('past', 'on'));
+  // A lantern that has come to rest hangs straight again.
+  if (!calm) whileSeen(thread, () => { if (Math.abs(swing) > .2) { swing *= .94; thread.style.setProperty('--swing', `${(-swing * Math.cos(performance.now() / 160)).toFixed(1)}deg`); } });
+}
+
+// ---- what it will be tonight: every choice changes the picture, the light and the sentence below
+const choose = $('#choose');
+if (choose) {
+  choose.hidden = false; choose.dataset.mood = 'heroic';
+  for (const row of $$('[data-row]', choose)) for (const b of $$('button', row)) b.addEventListener('click', () => {
+    for (const q of $$('button', row)) { q.setAttribute('aria-pressed', String(q === b)); const line = $(`.deal [data-for=${q.value}]`, choose); line.hidden = q !== b; line.className = q === b ? 'fresh' : ''; }
+    if (row.dataset.row === 'mood') { choose.dataset.mood = b.value; for (const i of $$('.view img', choose)) i.classList.toggle('on', i.dataset.for === b.value); }
+  });
+}
 
 // ---- the campfire burns while it can be seen
 { const fire = $('#fire'); upright(fire, 720, 1280); plays(fire); }
@@ -101,7 +145,7 @@ const scenes = $$('[data-scene]'), map = $('.land .colour');
 const SPOTS = [[45, 82, 17], [50, 54, 20], [34, 44, 19], [48, 22, 20], [63, 38, 19], [74, 60, 21]];
 let asked = false;
 function scrolled() {
-  asked = false;
+  asked = false; follow();
   for (const s of scenes) {
     const r = s.getBoundingClientRect(), long = r.height > innerHeight * 1.4, k = clamp(long ? -r.top / (r.height - innerHeight) : (innerHeight - r.top) / (innerHeight + r.height));
     if (r.bottom < -200 || r.top > innerHeight + 200) continue;
